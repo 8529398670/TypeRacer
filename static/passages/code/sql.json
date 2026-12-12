@@ -1,0 +1,17 @@
+{
+  "lang": "sql",
+  "passages": [
+    {"id": "sql-001", "text": "SELECT name, email FROM users WHERE active = 1;"},
+    {"id": "sql-002", "text": "SELECT title, price\nFROM products\nWHERE price > 20\nORDER BY price DESC\nLIMIT 5;"},
+    {"id": "sql-003", "text": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(100) NOT NULL,\n  email VARCHAR(255) UNIQUE,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);"},
+    {"id": "sql-004", "text": "INSERT INTO customers (name, email)\nVALUES ('Ana Lopez', 'ana@example.com'),\n  ('Ben Carter', 'ben@example.com');"},
+    {"id": "sql-005", "text": "UPDATE products\nSET price = price * 1.1\nWHERE category = 'books' AND stock > 0;"},
+    {"id": "sql-006", "text": "SELECT category, COUNT(*) AS total, AVG(price) AS avg_price\nFROM products\nGROUP BY category\nHAVING COUNT(*) > 3\nORDER BY total DESC;"},
+    {"id": "sql-007", "text": "SELECT o.id, c.name, o.total\nFROM orders o\nJOIN customers c ON c.id = o.customer_id\nWHERE o.total > 100\nORDER BY o.id;"},
+    {"id": "sql-008", "text": "DELETE FROM sessions\nWHERE expires_at < CURRENT_TIMESTAMP;"},
+    {"id": "sql-009", "text": "SELECT c.name, COUNT(o.id) AS order_count\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY order_count DESC;"},
+    {"id": "sql-010", "text": "CREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  customer_id INTEGER NOT NULL,\n  total DECIMAL(10, 2) NOT NULL,\n  status VARCHAR(20) DEFAULT 'new',\n  FOREIGN KEY (customer_id) REFERENCES customers (id)\n);"},
+    {"id": "sql-011", "text": "SELECT name\nFROM customers\nWHERE id IN (\n  SELECT customer_id\n  FROM orders\n  GROUP BY customer_id\n  HAVING SUM(total) > 500\n);"},
+    {"id": "sql-012", "text": "WITH monthly AS (\n  SELECT customer_id, SUM(total) AS spent\n  FROM orders\n  WHERE created_at >= '2024-01-01'\n  GROUP BY customer_id\n)\nSELECT c.name, m.spent\nFROM monthly m\nJOIN customers c ON c.id = m.customer_id\nORDER BY m.spent DESC\nLIMIT 10;"}
+  ]
+}

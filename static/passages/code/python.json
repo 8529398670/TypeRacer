@@ -1,0 +1,17 @@
+{
+  "lang": "python",
+  "passages": [
+    {"id": "python-001", "text": "def greet(name):\n    return f\"Hello, {name}!\""},
+    {"id": "python-002", "text": "squares = [n * n for n in range(10) if n % 2 == 0]\nprint(squares)"},
+    {"id": "python-003", "text": "def fizzbuzz(limit):\n    for i in range(1, limit + 1):\n        if i % 15 == 0:\n            print(\"FizzBuzz\")\n        elif i % 3 == 0:\n            print(\"Fizz\")\n        elif i % 5 == 0:\n            print(\"Buzz\")\n        else:\n            print(i)"},
+    {"id": "python-004", "text": "from collections import Counter\n\nwords = text.lower().split()\ncounts = Counter(words)\nfor word, count in counts.most_common(5):\n    print(word, count)"},
+    {"id": "python-005", "text": "with open(\"notes.txt\", encoding=\"utf-8\") as handle:\n    lines = [line.strip() for line in handle if line.strip()]"},
+    {"id": "python-006", "text": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        return self.items.pop()\n\n    def is_empty(self):\n        return not self.items"},
+    {"id": "python-007", "text": "def binary_search(items, target):\n    low, high = 0, len(items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid\n        if items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1"},
+    {"id": "python-008", "text": "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: float\n    y: float\n\n    def distance(self, other):\n        return ((self.x - other.x) ** 2 + (self.y - other.y) ** 2) ** 0.5"},
+    {"id": "python-009", "text": "try:\n    value = int(user_input)\nexcept ValueError:\n    print(\"Please enter a whole number.\")\nelse:\n    print(value * 2)"},
+    {"id": "python-010", "text": "import json\n\ndef load_settings(path):\n    with open(path) as handle:\n        settings = json.load(handle)\n    settings.setdefault(\"theme\", \"light\")\n    return settings"},
+    {"id": "python-011", "text": "def fibonacci():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b"},
+    {"id": "python-012", "text": "totals = {}\nfor order in orders:\n    customer = order[\"customer\"]\n    totals[customer] = totals.get(customer, 0) + order[\"amount\"]\n\nbest = max(totals, key=totals.get)"}
+  ]
+}

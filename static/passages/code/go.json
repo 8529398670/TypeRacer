@@ -1,0 +1,17 @@
+{
+  "lang": "go",
+  "passages": [
+    {"id": "go-001", "text": "total := 0\nfor _, n := range numbers {\n    total += n\n}"},
+    {"id": "go-002", "text": "func square(x int) int {\n    return x * x\n}"},
+    {"id": "go-003", "text": "names := []string{\"Ada\", \"Linus\", \"Grace\"}\nfor i, name := range names {\n    fmt.Println(i, strings.ToUpper(name))\n}"},
+    {"id": "go-004", "text": "counts := make(map[string]int)\nfor _, word := range strings.Fields(text) {\n    counts[word]++\n}\nfmt.Println(len(counts))"},
+    {"id": "go-005", "text": "func divide(a, b float64) (float64, error) {\n    if b == 0 {\n        return 0, errors.New(\"division by zero\")\n    }\n    return a / b, nil\n}"},
+    {"id": "go-006", "text": "type Point struct {\n    X float64\n    Y float64\n}\n\nfunc (p Point) Distance(q Point) float64 {\n    return math.Hypot(p.X-q.X, p.Y-q.Y)\n}"},
+    {"id": "go-007", "text": "func reverse(s string) string {\n    runes := []rune(s)\n    for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {\n        runes[i], runes[j] = runes[j], runes[i]\n    }\n    return string(runes)\n}"},
+    {"id": "go-008", "text": "type Stack struct {\n    items []int\n}\n\nfunc (s *Stack) Push(v int) {\n    s.items = append(s.items, v)\n}\n\nfunc (s *Stack) Pop() (int, bool) {\n    if len(s.items) == 0 {\n        return 0, false\n    }\n    top := s.items[len(s.items)-1]\n    s.items = s.items[:len(s.items)-1]\n    return top, true\n}"},
+    {"id": "go-009", "text": "data, err := os.ReadFile(\"config.json\")\nif err != nil {\n    log.Fatalf(\"read config: %v\", err)\n}\nvar cfg map[string]string\nif err := json.Unmarshal(data, &cfg); err != nil {\n    log.Fatal(err)\n}"},
+    {"id": "go-010", "text": "var wg sync.WaitGroup\nfor i := 0; i < 3; i++ {\n    wg.Add(1)\n    go func(id int) {\n        defer wg.Done()\n        fmt.Println(\"worker\", id)\n    }(i)\n}\nwg.Wait()"},
+    {"id": "go-011", "text": "func filter(items []int, keep func(int) bool) []int {\n    var result []int\n    for _, item := range items {\n        if keep(item) {\n            result = append(result, item)\n        }\n    }\n    return result\n}"},
+    {"id": "go-012", "text": "func handler(w http.ResponseWriter, r *http.Request) {\n    name := r.URL.Query().Get(\"name\")\n    if name == \"\" {\n        name = \"world\"\n    }\n    fmt.Fprintf(w, \"Hello, %s!\", name)\n}"}
+  ]
+}

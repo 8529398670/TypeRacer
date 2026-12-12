@@ -1,0 +1,17 @@
+{
+  "lang": "typescript",
+  "passages": [
+    {"id": "typescript-001", "text": "let count: number = 0;\nconst label: string = `Items: ${count}`;"},
+    {"id": "typescript-002", "text": "function add(a: number, b: number): number {\n  return a + b;\n}"},
+    {"id": "typescript-003", "text": "interface User {\n  id: number;\n  name: string;\n  email?: string;\n}\n\nconst admin: User = { id: 1, name: \"Root\" };"},
+    {"id": "typescript-004", "text": "type Status = \"idle\" | \"loading\" | \"done\";\n\nfunction describe(status: Status): string {\n  return status === \"done\" ? \"Finished\" : \"Working\";\n}"},
+    {"id": "typescript-005", "text": "function first<T>(items: T[]): T | undefined {\n  return items.length > 0 ? items[0] : undefined;\n}\n\nconst head = first([3, 5, 8]);"},
+    {"id": "typescript-006", "text": "enum Direction {\n  Up,\n  Down,\n  Left,\n  Right,\n}\n\nconst heading: Direction = Direction.Left;"},
+    {"id": "typescript-007", "text": "function isString(value: unknown): value is string {\n  return typeof value === \"string\";\n}\n\nfunction shout(input: unknown): string {\n  return isString(input) ? input.toUpperCase() : \"\";\n}"},
+    {"id": "typescript-008", "text": "const scores: Record<string, number> = {};\nfor (const [name, points] of [[\"ann\", 4], [\"bo\", 7]] as const) {\n  scores[name] = (scores[name] ?? 0) + points;\n}"},
+    {"id": "typescript-009", "text": "class Counter {\n  private value = 0;\n\n  increment(step: number = 1): void {\n    this.value += step;\n  }\n\n  get current(): number {\n    return this.value;\n  }\n}"},
+    {"id": "typescript-010", "text": "async function getJson<T>(url: string): Promise<T> {\n  const res = await fetch(url);\n  if (!res.ok) {\n    throw new Error(`Request failed: ${res.status}`);\n  }\n  return (await res.json()) as T;\n}"},
+    {"id": "typescript-011", "text": "class Queue<T> {\n  private items: T[] = [];\n\n  enqueue(item: T): void {\n    this.items.push(item);\n  }\n\n  dequeue(): T | undefined {\n    return this.items.shift();\n  }\n\n  get size(): number {\n    return this.items.length;\n  }\n}"},
+    {"id": "typescript-012", "text": "type Shape =\n  | { kind: \"circle\"; radius: number }\n  | { kind: \"square\"; side: number };\n\nfunction area(shape: Shape): number {\n  switch (shape.kind) {\n    case \"circle\":\n      return Math.PI * shape.radius ** 2;\n    case \"square\":\n      return shape.side * shape.side;\n  }\n}"}
+  ]
+}

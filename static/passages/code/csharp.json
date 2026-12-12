@@ -1,0 +1,17 @@
+{
+  "lang": "csharp",
+  "passages": [
+    {"id": "csharp-001", "text": "int total = 0;\nforeach (int n in numbers)\n{\n    total += n;\n}"},
+    {"id": "csharp-002", "text": "public static int Square(int x)\n{\n    return x * x;\n}"},
+    {"id": "csharp-003", "text": "var names = new List<string> { \"Ada\", \"Linus\", \"Grace\" };\nnames.Add(\"Margaret\");\nConsole.WriteLine(string.Join(\", \", names));"},
+    {"id": "csharp-004", "text": "var counts = new Dictionary<string, int>();\nforeach (var word in words)\n{\n    counts[word] = counts.GetValueOrDefault(word) + 1;\n}"},
+    {"id": "csharp-005", "text": "try\n{\n    int value = int.Parse(input);\n    Console.WriteLine(value * 2);\n}\ncatch (FormatException)\n{\n    Console.WriteLine(\"Not a number: \" + input);\n}"},
+    {"id": "csharp-006", "text": "var adults = people\n    .Where(p => p.Age >= 18)\n    .OrderBy(p => p.Name)\n    .Select(p => p.Name)\n    .ToList();"},
+    {"id": "csharp-007", "text": "public class Point\n{\n    public double X { get; }\n    public double Y { get; }\n\n    public Point(double x, double y)\n    {\n        X = x;\n        Y = y;\n    }\n\n    public double DistanceTo(Point other) =>\n        Math.Sqrt(Math.Pow(X - other.X, 2) + Math.Pow(Y - other.Y, 2));\n}"},
+    {"id": "csharp-008", "text": "public record Book(string Title, int Pages)\n{\n    public bool IsLong => Pages > 300;\n}"},
+    {"id": "csharp-009", "text": "public static bool IsPalindrome(string text)\n{\n    int left = 0;\n    int right = text.Length - 1;\n    while (left < right)\n    {\n        if (text[left++] != text[right--])\n        {\n            return false;\n        }\n    }\n    return true;\n}"},
+    {"id": "csharp-010", "text": "public class Stack<T>\n{\n    private readonly List<T> items = new();\n\n    public void Push(T item) => items.Add(item);\n\n    public T Pop()\n    {\n        if (items.Count == 0)\n        {\n            throw new InvalidOperationException(\"stack is empty\");\n        }\n        T top = items[^1];\n        items.RemoveAt(items.Count - 1);\n        return top;\n    }\n}"},
+    {"id": "csharp-011", "text": "public static async Task<string> FetchAsync(string url)\n{\n    using var client = new HttpClient();\n    var response = await client.GetAsync(url);\n    response.EnsureSuccessStatusCode();\n    return await response.Content.ReadAsStringAsync();\n}"},
+    {"id": "csharp-012", "text": "string[] lines = File.ReadAllLines(\"notes.txt\");\nforeach (string line in lines)\n{\n    if (!string.IsNullOrWhiteSpace(line))\n    {\n        Console.WriteLine(line.Trim());\n    }\n}"}
+  ]
+}

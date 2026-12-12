@@ -1,0 +1,17 @@
+{
+  "lang": "ruby",
+  "passages": [
+    {"id": "ruby-001", "text": "names = %w[ada grace linus]\nputs names.map(&:capitalize).join(\", \")"},
+    {"id": "ruby-002", "text": "def square(n)\n  n * n\nend\n\nputs [1, 2, 3].map { |n| square(n) }.sum"},
+    {"id": "ruby-003", "text": "scores = { ana: 91, ben: 78, cy: 85 }\nscores.each do |name, score|\n  puts \"#{name}: #{score}\"\nend"},
+    {"id": "ruby-004", "text": "text = \"the cat and the hat and the bat\"\ncounts = text.split.tally\ntop = counts.sort_by { |_, n| -n }.first(2)\nputs top.inspect"},
+    {"id": "ruby-005", "text": "def fizzbuzz(limit)\n  (1..limit).each do |i|\n    if (i % 15).zero?\n      puts \"FizzBuzz\"\n    elsif (i % 3).zero?\n      puts \"Fizz\"\n    elsif (i % 5).zero?\n      puts \"Buzz\"\n    else\n      puts i\n    end\n  end\nend"},
+    {"id": "ruby-006", "text": "class Person\n  attr_reader :name, :age\n\n  def initialize(name, age)\n    @name = name\n    @age = age\n  end\n\n  def adult?\n    age >= 18\n  end\nend"},
+    {"id": "ruby-007", "text": "begin\n  data = File.read(\"config.txt\")\n  puts data.lines.count\nrescue Errno::ENOENT\n  puts \"File not found\"\nensure\n  puts \"Done\"\nend"},
+    {"id": "ruby-008", "text": "orders = [\n  { id: 1, total: 40 },\n  { id: 2, total: 125 },\n  { id: 3, total: 80 }\n]\nbig = orders.select { |o| o[:total] > 50 }\nputs big.map { |o| o[:id] }.inspect"},
+    {"id": "ruby-009", "text": "class Stack\n  def initialize\n    @items = []\n  end\n\n  def push(item)\n    @items.push(item)\n    self\n  end\n\n  def pop\n    @items.pop\n  end\n\n  def empty?\n    @items.empty?\n  end\nend"},
+    {"id": "ruby-010", "text": "module Greeter\n  def greet\n    \"Hello, #{name}!\"\n  end\nend\n\nclass User\n  include Greeter\n  attr_reader :name\n\n  def initialize(name)\n    @name = name\n  end\nend\n\nputs User.new(\"Mia\").greet"},
+    {"id": "ruby-011", "text": "words = %w[apple avocado banana blueberry cherry]\ngroups = words.group_by { |w| w[0] }\ngroups.each do |letter, list|\n  puts \"#{letter}: #{list.join(\", \")}\"\nend"},
+    {"id": "ruby-012", "text": "class Playlist\n  include Enumerable\n\n  def initialize(*songs)\n    @songs = songs\n  end\n\n  def each(&block)\n    @songs.each(&block)\n  end\nend\n\nlist = Playlist.new(\"Intro\", \"Verse\", \"Outro\")\nputs list.map(&:upcase).inspect\nputs list.include?(\"Verse\")"}
+  ]
+}

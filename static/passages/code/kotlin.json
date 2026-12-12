@@ -1,0 +1,17 @@
+{
+  "lang": "kotlin",
+  "passages": [
+    {"id": "kotlin-001", "text": "val name = \"Kotlin\"\nprintln(\"Hello, $name!\")"},
+    {"id": "kotlin-002", "text": "fun square(n: Int): Int = n * n\n\nfun main() {\n    println(square(9))\n}"},
+    {"id": "kotlin-003", "text": "val numbers = listOf(1, 2, 3, 4, 5, 6)\nval evens = numbers.filter { it % 2 == 0 }\nprintln(evens.sum())"},
+    {"id": "kotlin-004", "text": "val scores = mapOf(\"Ana\" to 91, \"Ben\" to 78, \"Cy\" to 85)\nfor ((name, score) in scores) {\n    println(\"$name: $score\")\n}"},
+    {"id": "kotlin-005", "text": "data class Point(val x: Double, val y: Double) {\n    fun distanceTo(other: Point): Double {\n        val dx = x - other.x\n        val dy = y - other.y\n        return Math.sqrt(dx * dx + dy * dy)\n    }\n}"},
+    {"id": "kotlin-006", "text": "fun describe(value: Int?): String {\n    if (value == null) {\n        return \"none\"\n    }\n    return when {\n        value > 0 -> \"positive\"\n        value < 0 -> \"negative\"\n        else -> \"zero\"\n    }\n}"},
+    {"id": "kotlin-007", "text": "sealed class Result {\n    data class Success(val value: Int) : Result()\n    data class Failure(val reason: String) : Result()\n}\n\nfun show(result: Result) = when (result) {\n    is Result.Success -> \"ok ${result.value}\"\n    is Result.Failure -> \"error ${result.reason}\"\n}"},
+    {"id": "kotlin-008", "text": "class Counter {\n    var count = 0\n        private set\n\n    fun increment() {\n        count++\n    }\n}\n\nfun main() {\n    val counter = Counter()\n    repeat(3) { counter.increment() }\n    println(counter.count)\n}"},
+    {"id": "kotlin-009", "text": "fun parseAge(text: String): Int? {\n    val age = text.trim().toIntOrNull() ?: return null\n    return if (age in 0..130) age else null\n}"},
+    {"id": "kotlin-010", "text": "interface Greeter {\n    val name: String\n    fun greet(): String = \"Hello, $name!\"\n}\n\nclass Person(override val name: String) : Greeter\n\nfun main() {\n    println(Person(\"Mia\").greet())\n}"},
+    {"id": "kotlin-011", "text": "val words = listOf(\"pear\", \"fig\", \"banana\", \"kiwi\", \"plum\")\nval grouped = words.groupBy { it.length }\nfor ((length, list) in grouped.toSortedMap()) {\n    println(\"$length -> ${list.joinToString()}\")\n}"},
+    {"id": "kotlin-012", "text": "class Stack<T> {\n    private val items = mutableListOf<T>()\n\n    fun push(item: T) {\n        items.add(item)\n    }\n\n    fun pop(): T? = items.removeLastOrNull()\n\n    fun isEmpty(): Boolean = items.isEmpty()\n}"}
+  ]
+}

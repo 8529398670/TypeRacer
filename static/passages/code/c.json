@@ -1,0 +1,17 @@
+{
+  "lang": "c",
+  "passages": [
+    {"id": "c-001", "text": "int total = 0;\nfor (int i = 0; i < n; i++) {\n    total += values[i];\n}"},
+    {"id": "c-002", "text": "int max(int a, int b) {\n    return a > b ? a : b;\n}"},
+    {"id": "c-003", "text": "void swap(int *a, int *b) {\n    int tmp = *a;\n    *a = *b;\n    *b = tmp;\n}"},
+    {"id": "c-004", "text": "struct point {\n    double x;\n    double y;\n};\n\ndouble length(struct point p) {\n    return sqrt(p.x * p.x + p.y * p.y);\n}"},
+    {"id": "c-005", "text": "size_t count_char(const char *text, char target) {\n    size_t count = 0;\n    for (; *text != '\\0'; text++) {\n        if (*text == target) {\n            count++;\n        }\n    }\n    return count;\n}"},
+    {"id": "c-006", "text": "int *make_array(size_t n) {\n    int *items = malloc(n * sizeof *items);\n    if (items == NULL) {\n        return NULL;\n    }\n    for (size_t i = 0; i < n; i++) {\n        items[i] = (int)(i * i);\n    }\n    return items;\n}"},
+    {"id": "c-007", "text": "void reverse(char *text) {\n    size_t i = 0;\n    size_t j = strlen(text);\n    while (j > 1 && i < j - 1) {\n        char tmp = text[i];\n        text[i++] = text[--j];\n        text[j] = tmp;\n    }\n}"},
+    {"id": "c-008", "text": "FILE *file = fopen(\"data.txt\", \"r\");\nif (file == NULL) {\n    perror(\"fopen\");\n    return 1;\n}\nchar line[256];\nwhile (fgets(line, sizeof line, file) != NULL) {\n    fputs(line, stdout);\n}\nfclose(file);"},
+    {"id": "c-009", "text": "struct node {\n    int value;\n    struct node *next;\n};\n\nstruct node *push(struct node *head, int value) {\n    struct node *node = malloc(sizeof *node);\n    if (node == NULL) {\n        return head;\n    }\n    node->value = value;\n    node->next = head;\n    return node;\n}"},
+    {"id": "c-010", "text": "void print_list(const struct node *head) {\n    while (head != NULL) {\n        printf(\"%d \", head->value);\n        head = head->next;\n    }\n    printf(\"\\n\");\n}"},
+    {"id": "c-011", "text": "int binary_search(const int *items, int n, int target) {\n    int low = 0;\n    int high = n - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (items[mid] == target) {\n            return mid;\n        }\n        if (items[mid] < target) {\n            low = mid + 1;\n        } else {\n            high = mid - 1;\n        }\n    }\n    return -1;\n}"},
+    {"id": "c-012", "text": "int main(void) {\n    int sum = 0;\n    for (int i = 1; i <= 10; i++) {\n        sum += i;\n    }\n    printf(\"sum = %d\\n\", sum);\n    return 0;\n}"}
+  ]
+}

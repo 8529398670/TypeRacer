@@ -8,31 +8,40 @@ secret.key.*
 config.yaml.bak
 .config.yaml.*.tmp
 data/
-*.db
 .claude/
-# Compiled output. Built by the Dockerfile, scripts/build.sh, or `go build`.
-#
-# The trailing negations matter: a bare "/server" also matches the server/
-# source directory, which silently keeps the entire backend out of the
-# repository. Ignore the binaries, then put the directories back.
-/server
-!/server/
-/manage
-!/manage/
-/todoboard
-/todoboard.exe
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Written by the Dockerfile inside the image only (see app/core/layout.py).
+app/core/layout_pinned.py
+app/build_info.py
+
+# Python: bytecode, virtual environments, packaging and tool caches.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+build/
 dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
 
-# Go tooling: test binaries, coverage profiles, profiler output, go.work.
-*.test
-*.out
-coverage.html
-*.prof
-go.work
-go.work.sum
-
-# scripts/run.sh's pid file, scripts/run.bat's staged build, and the log of
-# the background server scripts/login.sh --background starts.
+# scripts/run.sh's pid file, and the log of the background server
+# scripts/login.sh --background starts.
 .run/
 
 # Logs and stray temp files.
@@ -40,9 +49,7 @@ go.work.sum
 *.tmp
 *.bak
 
-# Secrets that must never be committed, wherever they turn up. An older
-# docker/lib.sh wrote config.yaml.new before moving it into place.
-config.yaml.new
+# Secrets that must never be committed, wherever they turn up.
 .env
 .env.*
 *.pem

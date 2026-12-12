@@ -1,0 +1,17 @@
+{
+  "lang": "css",
+  "passages": [
+    {"id": "css-001", "text": "body {\n  margin: 0;\n  font-family: sans-serif;\n}"},
+    {"id": "css-002", "text": ".button {\n  padding: 8px 16px;\n  color: white;\n  background: #3366cc;\n  border-radius: 4px;\n}"},
+    {"id": "css-003", "text": "a:hover,\na:focus {\n  color: crimson;\n  text-decoration: underline;\n}"},
+    {"id": "css-004", "text": ".nav {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}"},
+    {"id": "css-005", "text": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 20px;\n}\n\n.grid > .wide {\n  grid-column: span 2;\n}"},
+    {"id": "css-006", "text": ":root {\n  --accent: #e91e63;\n  --space: 12px;\n}\n\n.card {\n  padding: var(--space);\n  border: 2px solid var(--accent);\n}"},
+    {"id": "css-007", "text": "ul li:nth-child(odd) {\n  background: #f4f4f4;\n}\n\nul li:last-child {\n  border-bottom: none;\n}"},
+    {"id": "css-008", "text": "@media (max-width: 600px) {\n  .nav {\n    flex-direction: column;\n  }\n\n  .sidebar {\n    display: none;\n  }\n}"},
+    {"id": "css-009", "text": ".card {\n  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n  transition: transform 0.2s ease;\n}\n\n.card:hover {\n  transform: translateY(-4px);\n}"},
+    {"id": "css-010", "text": ".layout {\n  display: grid;\n  grid-template-areas:\n    \"header header\"\n    \"sidebar main\"\n    \"footer footer\";\n  grid-template-columns: 200px 1fr;\n  min-height: 100vh;\n}\n\n.layout > header {\n  grid-area: header;\n}"},
+    {"id": "css-011", "text": "@keyframes fade-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n.toast {\n  animation: fade-in 0.4s ease-out;\n}"},
+    {"id": "css-012", "text": ".gallery {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.gallery img {\n  flex: 1 1 200px;\n  max-width: 100%;\n  object-fit: cover;\n}\n\n@media (min-width: 900px) {\n  .gallery img {\n    flex-basis: 280px;\n  }\n}"}
+  ]
+}

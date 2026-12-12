@@ -1,0 +1,17 @@
+{
+  "lang": "javascript",
+  "passages": [
+    {"id": "javascript-001", "text": "const total = prices.reduce((sum, price) => sum + price, 0);\nconsole.log(total);"},
+    {"id": "javascript-002", "text": "function clamp(value, min, max) {\n  return Math.min(Math.max(value, min), max);\n}"},
+    {"id": "javascript-003", "text": "const names = [\"ada\", \"linus\", \"grace\"];\nfor (const name of names) {\n  console.log(name.toUpperCase());\n}"},
+    {"id": "javascript-004", "text": "const counts = new Map();\nfor (const word of text.split(/\\s+/)) {\n  counts.set(word, (counts.get(word) || 0) + 1);\n}\nconsole.log(counts.size);"},
+    {"id": "javascript-005", "text": "async function loadUser(id) {\n  try {\n    const res = await fetch(`/api/users/${id}`);\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    return await res.json();\n  } catch (err) {\n    console.error(err.message);\n    return null;\n  }\n}"},
+    {"id": "javascript-006", "text": "class Stack {\n  constructor() {\n    this.items = [];\n  }\n\n  push(item) {\n    this.items.push(item);\n  }\n\n  pop() {\n    return this.items.pop();\n  }\n}"},
+    {"id": "javascript-007", "text": "const users = [\n  { name: \"Ann\", age: 31 },\n  { name: \"Bo\", age: 17 },\n];\nconst adults = users.filter((u) => u.age >= 18).map((u) => u.name);"},
+    {"id": "javascript-008", "text": "function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}"},
+    {"id": "javascript-009", "text": "const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function retry(task, attempts) {\n  for (let i = 0; i < attempts; i++) {\n    try {\n      return await task();\n    } catch (err) {\n      await sleep(100 * (i + 1));\n    }\n  }\n  throw new Error(\"all attempts failed\");\n}"},
+    {"id": "javascript-010", "text": "function groupBy(items, keyFn) {\n  const groups = {};\n  for (const item of items) {\n    const key = keyFn(item);\n    (groups[key] = groups[key] || []).push(item);\n  }\n  return groups;\n}"},
+    {"id": "javascript-011", "text": "class Emitter {\n  constructor() {\n    this.handlers = new Map();\n  }\n\n  on(name, fn) {\n    const list = this.handlers.get(name) || [];\n    this.handlers.set(name, [...list, fn]);\n  }\n\n  emit(name, payload) {\n    (this.handlers.get(name) || []).forEach((fn) => fn(payload));\n  }\n}"},
+    {"id": "javascript-012", "text": "function binarySearch(items, target) {\n  let low = 0;\n  let high = items.length - 1;\n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    if (items[mid] === target) return mid;\n    if (items[mid] < target) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}"}
+  ]
+}

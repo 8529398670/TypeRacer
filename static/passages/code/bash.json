@@ -1,0 +1,17 @@
+{
+  "lang": "bash",
+  "passages": [
+    {"id": "bash-001", "text": "name=\"${1:-World}\"\necho \"Hello, $name from $HOME\""},
+    {"id": "bash-002", "text": "for file in *.txt; do\n  echo \"$file\"\ndone"},
+    {"id": "bash-003", "text": "count=0\nwhile [ \"$count\" -lt 5 ]; do\n  echo \"Count: $count\"\n  count=$((count + 1))\ndone"},
+    {"id": "bash-004", "text": "if [ -f \"notes.txt\" ]; then\n  echo \"found\"\nelse\n  echo \"missing\"\nfi"},
+    {"id": "bash-005", "text": "ls -l /var/log | grep \".log\" | wc -l\necho \"log files counted\""},
+    {"id": "bash-006", "text": "greet() {\n  local name=\"$1\"\n  echo \"Hello, $name!\"\n}\n\ngreet \"World\""},
+    {"id": "bash-007", "text": "cat access.log | awk '{print $1}' | sort | uniq -c | sort -rn | head -n 5"},
+    {"id": "bash-008", "text": "read -p \"Continue? (y/n) \" answer\ncase \"$answer\" in\n  y|Y) echo \"Going on\" ;;\n  n|N) echo \"Stopping\" ;;\n  *) echo \"Unknown answer\" ;;\nesac"},
+    {"id": "bash-009", "text": "backup() {\n  local src=\"$1\"\n  local dest=\"backup_$(date +%Y%m%d).tar.gz\"\n  tar -czf \"$dest\" \"$src\" && echo \"Saved $dest\"\n}\n\nbackup ./project"},
+    {"id": "bash-010", "text": "for dir in */; do\n  if [ -d \"$dir/.git\" ]; then\n    echo \"Repo: $dir\"\n    git -C \"$dir\" status --short\n  fi\ndone"},
+    {"id": "bash-011", "text": "if [ $# -lt 1 ]; then\n  echo \"Usage: $0 file\" >&2\n  exit 1\nfi\n\nlines=$(wc -l < \"$1\")\necho \"$1 has $lines lines\""},
+    {"id": "bash-012", "text": "while IFS=, read -r name score; do\n  if [ \"$score\" -ge 50 ]; then\n    echo \"$name passed\"\n  else\n    echo \"$name failed\"\n  fi\ndone < results.csv"}
+  ]
+}

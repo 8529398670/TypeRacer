@@ -1,0 +1,17 @@
+{
+  "lang": "java",
+  "passages": [
+    {"id": "java-001", "text": "int total = 0;\nfor (int n : numbers) {\n    total += n;\n}"},
+    {"id": "java-002", "text": "public static int square(int x) {\n    return x * x;\n}\n\npublic static int cube(int x) {\n    return square(x) * x;\n}"},
+    {"id": "java-003", "text": "List<String> names = new ArrayList<>();\nnames.add(\"Ada\");\nnames.add(\"Linus\");\nfor (String name : names) {\n    System.out.println(name.toUpperCase());\n}"},
+    {"id": "java-004", "text": "Map<String, Integer> counts = new HashMap<>();\nfor (String word : words) {\n    counts.merge(word, 1, Integer::sum);\n}\nSystem.out.println(counts);"},
+    {"id": "java-005", "text": "try {\n    int value = Integer.parseInt(input);\n    System.out.println(value * 2);\n} catch (NumberFormatException e) {\n    System.out.println(\"Not a number: \" + input);\n}"},
+    {"id": "java-006", "text": "public class Point {\n    private final double x;\n    private final double y;\n\n    public Point(double x, double y) {\n        this.x = x;\n        this.y = y;\n    }\n\n    public double distanceTo(Point other) {\n        return Math.hypot(x - other.x, y - other.y);\n    }\n}"},
+    {"id": "java-007", "text": "public static boolean isPalindrome(String text) {\n    int left = 0;\n    int right = text.length() - 1;\n    while (left < right) {\n        if (text.charAt(left++) != text.charAt(right--)) {\n            return false;\n        }\n    }\n    return true;\n}"},
+    {"id": "java-008", "text": "List<Integer> evens = numbers.stream()\n    .filter(n -> n % 2 == 0)\n    .map(n -> n * n)\n    .collect(Collectors.toList());"},
+    {"id": "java-009", "text": "public record Book(String title, int pages) {\n    public boolean isLong() {\n        return pages > 300;\n    }\n}"},
+    {"id": "java-010", "text": "public static int binarySearch(int[] items, int target) {\n    int low = 0;\n    int high = items.length - 1;\n    while (low <= high) {\n        int mid = (low + high) >>> 1;\n        if (items[mid] == target) {\n            return mid;\n        } else if (items[mid] < target) {\n            low = mid + 1;\n        } else {\n            high = mid - 1;\n        }\n    }\n    return -1;\n}"},
+    {"id": "java-011", "text": "public class Stack<T> {\n    private final Deque<T> items = new ArrayDeque<>();\n\n    public void push(T item) {\n        items.push(item);\n    }\n\n    public T pop() {\n        if (items.isEmpty()) {\n            throw new IllegalStateException(\"stack is empty\");\n        }\n        return items.pop();\n    }\n}"},
+    {"id": "java-012", "text": "public static String readFirstLine(Path path) {\n    try (BufferedReader reader = Files.newBufferedReader(path)) {\n        String line = reader.readLine();\n        return line == null ? \"\" : line.trim();\n    } catch (IOException e) {\n        return \"\";\n    }\n}"}
+  ]
+}

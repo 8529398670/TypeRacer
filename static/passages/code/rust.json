@@ -1,0 +1,17 @@
+{
+  "lang": "rust",
+  "passages": [
+    {"id": "rust-001", "text": "let total: i32 = numbers.iter().sum();\nprintln!(\"{}\", total);"},
+    {"id": "rust-002", "text": "fn square(x: i32) -> i32 {\n    x * x\n}\n\nfn cube(x: i32) -> i32 {\n    square(x) * x\n}"},
+    {"id": "rust-003", "text": "let names = vec![\"Ada\", \"Linus\", \"Grace\"];\nfor (i, name) in names.iter().enumerate() {\n    println!(\"{}: {}\", i, name.to_uppercase());\n}"},
+    {"id": "rust-004", "text": "let mut counts: HashMap<String, usize> = HashMap::new();\nfor word in text.split_whitespace() {\n    *counts.entry(word.to_string()).or_insert(0) += 1;\n}"},
+    {"id": "rust-005", "text": "fn divide(a: f64, b: f64) -> Result<f64, String> {\n    if b == 0.0 {\n        Err(String::from(\"division by zero\"))\n    } else {\n        Ok(a / b)\n    }\n}"},
+    {"id": "rust-006", "text": "struct Point {\n    x: f64,\n    y: f64,\n}\n\nimpl Point {\n    fn distance(&self, other: &Point) -> f64 {\n        ((self.x - other.x).powi(2) + (self.y - other.y).powi(2)).sqrt()\n    }\n}"},
+    {"id": "rust-007", "text": "let evens: Vec<i32> = (1..=10)\n    .filter(|n| n % 2 == 0)\n    .map(|n| n * n)\n    .collect();\nprintln!(\"{:?}\", evens);"},
+    {"id": "rust-008", "text": "fn first_word(text: &str) -> &str {\n    match text.split_whitespace().next() {\n        Some(word) => word,\n        None => \"\",\n    }\n}"},
+    {"id": "rust-009", "text": "enum Shape {\n    Circle(f64),\n    Square(f64),\n}\n\nfn area(shape: &Shape) -> f64 {\n    match shape {\n        Shape::Circle(r) => std::f64::consts::PI * r * r,\n        Shape::Square(s) => s * s,\n    }\n}"},
+    {"id": "rust-010", "text": "fn read_number(input: &str) -> Result<i32, std::num::ParseIntError> {\n    let value: i32 = input.trim().parse()?;\n    Ok(value * 2)\n}\n\nfn main() {\n    println!(\"{:?}\", read_number(\"21\"));\n}"},
+    {"id": "rust-011", "text": "struct Counter {\n    count: u32,\n}\n\nimpl Iterator for Counter {\n    type Item = u32;\n\n    fn next(&mut self) -> Option<u32> {\n        if self.count < 5 {\n            self.count += 1;\n            Some(self.count)\n        } else {\n            None\n        }\n    }\n}"},
+    {"id": "rust-012", "text": "fn binary_search(items: &[i32], target: i32) -> Option<usize> {\n    let mut low = 0;\n    let mut high = items.len();\n    while low < high {\n        let mid = low + (high - low) / 2;\n        if items[mid] == target {\n            return Some(mid);\n        } else if items[mid] < target {\n            low = mid + 1;\n        } else {\n            high = mid;\n        }\n    }\n    None\n}"}
+  ]
+}

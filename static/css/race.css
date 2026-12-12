@@ -1,0 +1,164 @@
+/* The Practice screen: the track, the passage and the result numbers.
+   Colors come from the theme (--app-*) and Bootstrap's semantic variables,
+   so light, dark and every theme work without rules of their own. */
+
+/* The track: one lane per racer, a keycap that slides toward a finish line. */
+.race-track {
+  display: grid;
+  gap: var(--app-space-2);
+}
+
+.race-lane {
+  display: grid;
+  grid-template-columns: minmax(5rem, 9rem) 1fr;
+  align-items: center;
+  gap: var(--app-space-3);
+}
+
+.race-lane-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.race-lane-name { font-weight: 600; }
+.race-lane-me .race-lane-name { color: var(--app-accent-text); }
+.race-lane-speed { font-size: 0.875em; color: var(--bs-secondary-color); }
+
+/* The road: a dashed center line, and a checkered finish at the far end. */
+.race-road {
+  position: relative;
+  height: 2.5rem;
+  border-radius: var(--app-radius-sm);
+  background: var(--app-nested);
+  border: 1px solid var(--app-border);
+  overflow: hidden;
+}
+
+.race-road::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--app-border) 50%, transparent 0) 0 0 / 1.5rem 2px repeat-x;
+}
+
+.race-road::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 0.5rem;
+  background: repeating-conic-gradient(var(--app-text) 0 25%, var(--app-surface) 0 50%) 0 0 / 0.5rem 0.5rem;
+  opacity: 0.6;
+}
+
+/* --race-progress (0-1) is set by race_track.js. The runner travels the
+   road's width less its own. */
+.race-runner {
+  --race-progress: 0;
+  position: absolute;
+  top: 50%;
+  left: calc((100% - 2.25rem) * var(--race-progress));
+  transform: translateY(-50%);
+  z-index: 1;
+  transition: left var(--app-duration) var(--app-ease);
+}
+
+.race-cap {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-inline-start: 0.125rem;
+  border-radius: var(--app-radius-sm);
+  border: 1px solid var(--app-border);
+  border-bottom-width: 3px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-weight: 700;
+  box-shadow: var(--app-shadow-sm);
+}
+
+.race-lane-me .race-cap {
+  background: var(--app-accent);
+  color: var(--app-accent-fg);
+  border-color: var(--app-accent);
+}
+
+.race-lane-done .race-cap {
+  background: var(--app-second);
+  color: var(--app-second-fg);
+  border-color: var(--app-second);
+}
+
+/* The countdown and its "Go!". */
+.race-status {
+  font-weight: 600;
+  color: var(--bs-secondary-color);
+}
+
+.race-status-count {
+  font-size: 1.5rem;
+  color: var(--app-accent-text);
+}
+
+.race-status-go { color: var(--bs-success-text-emphasis); }
+
+/* The passage. Large enough to read at a glance; code keeps its lines. */
+.race-passage {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  padding: var(--app-space-4);
+  border-radius: var(--app-radius);
+  background: var(--app-nested);
+  border: 1px solid var(--app-border);
+  overflow-wrap: anywhere;
+  user-select: none;
+  cursor: text;
+}
+
+.race-passage.race-code {
+  font-family: var(--bs-font-monospace);
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.race-done { color: var(--bs-success-text-emphasis); }
+
+.race-wrong {
+  color: var(--bs-danger-text-emphasis);
+  background: var(--bs-danger-bg-subtle);
+  border-radius: var(--app-radius-sm);
+}
+
+.race-cursor {
+  border-bottom: 2px solid var(--app-accent);
+  background: var(--bs-primary-bg-subtle);
+}
+
+.race-rest { color: var(--app-text); }
+
+.race-input { font-size: 1.25rem; }
+.race-input.race-code { font-family: var(--bs-font-monospace); }
+
+.race-number {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.race-result-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+  .race-lane { grid-template-columns: 1fr; gap: var(--app-space-1); }
+  .race-passage { font-size: 1.1rem; padding: var(--app-space-3); }
+}
+
+/* No gliding where motion is turned down (style.css shortens every
+   transition already; style2 keeps the marker still between steps). */
+[data-look="style2"] .race-runner { transition: none; }

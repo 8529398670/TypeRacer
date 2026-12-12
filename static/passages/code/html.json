@@ -1,0 +1,17 @@
+{
+  "lang": "html",
+  "passages": [
+    {"id": "html-001", "text": "<h1>Welcome</h1>\n<p>This is my <strong>first</strong> page.</p>"},
+    {"id": "html-002", "text": "<a href=\"/about\" class=\"link\">About us</a>\n<img src=\"logo.png\" alt=\"Company logo\" width=\"120\">"},
+    {"id": "html-003", "text": "<ul>\n  <li>Apples</li>\n  <li>Bread</li>\n  <li>Milk</li>\n</ul>"},
+    {"id": "html-004", "text": "<ol>\n  <li>Preheat the oven</li>\n  <li>Mix the batter</li>\n  <li>Bake for 20 minutes</li>\n</ol>"},
+    {"id": "html-005", "text": "<form action=\"/login\" method=\"post\">\n  <label for=\"email\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\" required>\n  <button type=\"submit\">Log in</button>\n</form>"},
+    {"id": "html-006", "text": "<table>\n  <thead>\n    <tr>\n      <th>Name</th>\n      <th>Score</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Ana</td>\n      <td>91</td>\n    </tr>\n  </tbody>\n</table>"},
+    {"id": "html-007", "text": "<nav>\n  <ul>\n    <li><a href=\"/\">Home</a></li>\n    <li><a href=\"/blog\">Blog</a></li>\n    <li><a href=\"/contact\">Contact</a></li>\n  </ul>\n</nav>"},
+    {"id": "html-008", "text": "<form action=\"/signup\" method=\"post\">\n  <label for=\"name\">Name</label>\n  <input type=\"text\" id=\"name\" name=\"name\" placeholder=\"Your name\">\n  <label for=\"plan\">Plan</label>\n  <select id=\"plan\" name=\"plan\">\n    <option value=\"free\">Free</option>\n    <option value=\"pro\">Pro</option>\n  </select>\n</form>"},
+    {"id": "html-009", "text": "<article>\n  <header>\n    <h2>Spring Update</h2>\n    <p>Posted on <time datetime=\"2024-04-02\">April 2</time></p>\n  </header>\n  <p>We have added dark mode and faster search.</p>\n</article>"},
+    {"id": "html-010", "text": "<main>\n  <section>\n    <h2>Features</h2>\n    <p>Fast, simple and free.</p>\n  </section>\n  <aside>\n    <h3>Related</h3>\n    <a href=\"/docs\">Read the docs</a>\n  </aside>\n</main>"},
+    {"id": "html-011", "text": "<form action=\"/survey\" method=\"post\">\n  <fieldset>\n    <legend>Favorite color</legend>\n    <input type=\"radio\" id=\"red\" name=\"color\" value=\"red\">\n    <label for=\"red\">Red</label>\n    <input type=\"radio\" id=\"blue\" name=\"color\" value=\"blue\">\n    <label for=\"blue\">Blue</label>\n  </fieldset>\n  <textarea name=\"notes\" rows=\"3\"></textarea>\n</form>"},
+    {"id": "html-012", "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>My Page</title>\n</head>\n<body>\n  <header><h1>My Page</h1></header>\n  <footer>Made with care</footer>\n</body>\n</html>"}
+  ]
+}

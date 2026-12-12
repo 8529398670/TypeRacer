@@ -1,0 +1,17 @@
+{
+  "lang": "php",
+  "passages": [
+    {"id": "php-001", "text": "$name = \"World\";\necho \"Hello, {$name}!\";"},
+    {"id": "php-002", "text": "function square(int $n): int\n{\n    return $n * $n;\n}\n\necho square(6);"},
+    {"id": "php-003", "text": "$prices = [3.5, 12.0, 7.25];\n$total = array_sum($prices);\necho number_format($total, 2);"},
+    {"id": "php-004", "text": "$fruits = [\"apple\", \"banana\", \"cherry\"];\nforeach ($fruits as $index => $fruit) {\n    echo ($index + 1) . \". \" . ucfirst($fruit) . \"\\n\";\n}"},
+    {"id": "php-005", "text": "function fizzbuzz(int $limit): void\n{\n    for ($i = 1; $i <= $limit; $i++) {\n        if ($i % 15 === 0) {\n            echo \"FizzBuzz\\n\";\n        } elseif ($i % 3 === 0) {\n            echo \"Fizz\\n\";\n        } elseif ($i % 5 === 0) {\n            echo \"Buzz\\n\";\n        } else {\n            echo $i . \"\\n\";\n        }\n    }\n}"},
+    {"id": "php-006", "text": "$users = [\n    [\"name\" => \"Ana\", \"age\" => 31],\n    [\"name\" => \"Ben\", \"age\" => 17],\n    [\"name\" => \"Cy\", \"age\" => 45],\n];\n$adults = array_filter($users, fn($u) => $u[\"age\"] >= 18);\necho count($adults);"},
+    {"id": "php-007", "text": "class Product\n{\n    public function __construct(\n        private string $title,\n        private float $price\n    ) {\n    }\n\n    public function label(): string\n    {\n        return sprintf(\"%s ($%.2f)\", $this->title, $this->price);\n    }\n}"},
+    {"id": "php-008", "text": "try {\n    $json = file_get_contents(\"data.json\");\n    $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);\n    echo $data[\"title\"] ?? \"Untitled\";\n} catch (JsonException $e) {\n    echo \"Invalid JSON\";\n}"},
+    {"id": "php-009", "text": "function wordCount(string $text): array\n{\n    $words = str_word_count(strtolower($text), 1);\n    $counts = array_count_values($words);\n    arsort($counts);\n    return array_slice($counts, 0, 3, true);\n}"},
+    {"id": "php-010", "text": "interface Shape\n{\n    public function area(): float;\n}\n\nclass Circle implements Shape\n{\n    public function __construct(private float $radius)\n    {\n    }\n\n    public function area(): float\n    {\n        return M_PI * $this->radius ** 2;\n    }\n}"},
+    {"id": "php-011", "text": "$email = trim($_POST[\"email\"] ?? \"\");\nif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {\n    http_response_code(422);\n    echo \"Invalid email\";\n    exit;\n}\necho \"Saved \" . htmlspecialchars($email);"},
+    {"id": "php-012", "text": "$pdo = new PDO(\"sqlite:app.db\");\n$stmt = $pdo->prepare(\"SELECT id, name FROM users WHERE active = ?\");\n$stmt->execute([1]);\nwhile ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {\n    echo $row[\"id\"] . \": \" . $row[\"name\"] . \"\\n\";\n}"}
+  ]
+}
