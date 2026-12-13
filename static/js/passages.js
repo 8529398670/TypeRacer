@@ -52,6 +52,20 @@ const Passages = {
     return fresh[ Math.floor( Math.random() * fresh.length ) ];
   },
 
+  // Fill a <select> with every language, spoken and programming in their
+  // own groups.
+  async fillSelect( select ) {
+    const langs = await this.languages();
+    const group = ( kind , key ) => Dom.el( "optgroup" , {
+      attrs: { label: I18n.get( key ) },
+      children: langs.filter( ( lang ) => lang.kind === kind ).map( ( lang ) => Dom.el( "option" , {
+        text: lang.name,
+        attrs: { value: lang.id },
+      } ) ),
+    } );
+    Dom.swap( select , group( "text" , "race.group_text" ) , group( "code" , "race.group_code" ) );
+  },
+
   async fetchJson( path ) {
     const response = await fetch( path , { credentials: "same-origin" } );
     if ( !response.ok ) throw new Error( I18n.get( "race.passages_failed" ) );

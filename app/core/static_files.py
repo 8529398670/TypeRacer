@@ -214,6 +214,15 @@ class StaticServer:
         response.headers["x-robots-tag"] = "noindex"
         return response
 
+    async def serve_app_page(self, request: Request) -> Response:
+        """index.html for a path with an id in it, such as a race room's
+        /play/race/<code>: the page reads its own path. no-store, like every
+        route in the table rather than the files behind the catch-all."""
+        path = self.resolve(self.index_file)
+        if path is None or not path.is_file():
+            return _not_found(request)
+        return await self._send(request, path, keep=False)
+
     async def serve_login_page(self, request: Request) -> Response:
         """A login link (or an invite link) opens the ordinary app page,
         which sees the /login/ (or /join/) path and asks the person to confirm

@@ -384,6 +384,18 @@ const Api = {
   deleteRace( raceId )         { return this.post( "/api/races/" + encodeURIComponent( raceId ) + "/delete" ); },
   restoreRace( raceId )        { return this.post( "/api/races/" + encodeURIComponent( raceId ) + "/restore" ); },
 
+  // Race rooms (app/routes/rooms.py).
+  rooms( offset )              { return this.request( "/api/rooms" + this.query( { offset: offset } ) ); },
+  createRoom( options )        { return this.post( "/api/rooms" , options ); },
+  room( code )                 { return this.request( "/api/rooms/" + encodeURIComponent( code ) ); },
+  joinRoom( code )             { return this.post( "/api/rooms/" + encodeURIComponent( code ) + "/join" ); },
+  leaveRoom( code )            { return this.post( "/api/rooms/" + encodeURIComponent( code ) + "/leave" ); },
+  roomOptions( code , options ) { return this.post( "/api/rooms/" + encodeURIComponent( code ) + "/options" , options ); },
+  addBot( code , options )     { return this.post( "/api/rooms/" + encodeURIComponent( code ) + "/bots" , options ); },
+  removeBot( code , key )      { return this.post( "/api/rooms/" + encodeURIComponent( code ) + "/bots/" + encodeURIComponent( key ) + "/remove" ); },
+  startRoom( code )            { return this.post( "/api/rooms/" + encodeURIComponent( code ) + "/start" ); },
+  roomProgress( code , body )  { return this.post( "/api/rooms/" + encodeURIComponent( code ) + "/progress" , body ); },
+
   query( fields ) {
     const params = new URLSearchParams();
     Object.entries( fields ).forEach( function ( entry ) {

@@ -64,6 +64,7 @@ from app.routes import (
     passwords,
     portal,
     races,
+    rooms,
     sessions,
     settings,
     shortcuts,
@@ -182,6 +183,7 @@ MODULES = [
     passwords,
     portal,
     races,
+    rooms,
     sessions,
     settings,
     shortcuts,
@@ -315,6 +317,8 @@ def build_routes(static_server: StaticServer, live_reload: Watcher | None = None
         Route("/i/{scope}", auth.instance_sign_in_page(static_server)),
         # The readable API and MCP references (app/routes/api_docs_md.py).
         Route("/docs/{page:path}", static_server.serve_docs_page),
+        # A race room's link: the app page, which opens the Race screen on that room.
+        Route("/play/race/{room_id}", static_server.serve_app_page),
     ]
     for declared in declared_routes():
         middleware = [Middleware(guard) for guard in declared.guards]

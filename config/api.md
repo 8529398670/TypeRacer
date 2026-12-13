@@ -1,6 +1,6 @@
 # type-racer API
 
-Every route this server answers, apart from the pages at /login/*, /join/*, /i/{scope} and /docs/*. Generated from the code by scripts/api_docs.sh: an app's own routes get their docs the same way, and a test fails until they do.
+Every route this server answers, apart from the pages at /login/*, /join/*, /i/{scope}, /play/race/{room_id} and /docs/*. Generated from the code by scripts/api_docs.sh: an app's own routes get their docs the same way, and a test fails until they do.
 
 This file is generated: do not edit it. Change the docs next to the handlers and run `scripts/api_docs.sh`.
 
@@ -19,6 +19,7 @@ This file is generated: do not edit it. Change the docs next to the handlers and
 - [Monitoring](#monitoring)
 - [Instances](#instances)
 - [Races](#races)
+- [Rooms](#rooms)
 - [Schemas](#schemas)
 
 ## Calling the API
@@ -4855,6 +4856,323 @@ Bring back a race you deleted, within ten minutes of deleting it.
 
 [`Race`](#race).
 
+## Rooms
+
+| Method | Path | Summary | Who may call |
+|---|---|---|---|
+| GET | [`/api/rooms`](#get-apirooms) | List open race rooms | browser session or API key, anyone signed in |
+| POST | [`/api/rooms`](#post-apirooms) | Open a race room | browser session or API key, anyone signed in |
+| GET | [`/api/rooms/{room_id}`](#get-apiroomsroom_id) | A race room | browser session or API key, anyone signed in |
+| POST | [`/api/rooms/{room_id}/bots`](#post-apiroomsroom_idbots) | Add a bot to a room | browser session or API key, anyone signed in |
+| POST | [`/api/rooms/{room_id}/bots/{bot_key}/remove`](#post-apiroomsroom_idbotsbot_keyremove) | Remove a bot from a room | browser session or API key, anyone signed in |
+| POST | [`/api/rooms/{room_id}/join`](#post-apiroomsroom_idjoin) | Join a race room | browser session or API key, anyone signed in |
+| POST | [`/api/rooms/{room_id}/leave`](#post-apiroomsroom_idleave) | Leave a race room | browser session or API key, anyone signed in |
+| POST | [`/api/rooms/{room_id}/options`](#post-apiroomsroom_idoptions) | Change a room's language | browser session or API key, anyone signed in |
+| POST | [`/api/rooms/{room_id}/progress`](#post-apiroomsroom_idprogress) | Report race progress | browser session or API key, anyone signed in |
+| POST | [`/api/rooms/{room_id}/start`](#post-apiroomsroom_idstart) | Start a race | browser session or API key, anyone signed in |
+| GET | [`/api/rooms/{room_id}/stream`](#get-apiroomsroom_idstream) | Watch a race room | browser session only, anyone signed in |
+
+### GET /api/rooms
+
+List open race rooms
+
+Rooms here that are not in the middle of a race, newest first, a page at a time.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_list`](mcp.md#rooms_list) |
+| Errors | 400, 401, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `limit` | query | integer | no | 1 to 1000; default `200` | Rows to return. Default 200. |
+| `offset` | query | integer | no | at least 0 | Rows to skip: the next value of the previous page. |
+
+**Reply 200**: Success
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `next` | integer or null | yes |  | Offset of the next page, or null on the last one. |
+| `rooms` | array of [`RoomSummary`](#roomsummary) | yes |  |  |
+| `total` | integer | yes |  |  |
+
+### POST /api/rooms
+
+Open a race room
+
+Opens a room you host, with a passage in lang. Share its id: anyone signed in here can join with it. Add bots, then start the race.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_create`](mcp.md#rooms_create) |
+| Errors | 400, 401, 403, 409, 429, 503 |
+
+**Request body**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `csrf_token` | string | no |  | From GET /api/me. Browser sessions only. |
+| `lang` | string | yes | 1 to 40 characters | A language id from /passages/index.json, such as en, ja or python. |
+| `length` | string | no | one of ``, `short`, `medium`, `long` | Passage length: short, medium, long, or empty for any. |
+
+**Reply 200**: Success
+
+[`Room`](#room).
+
+### GET /api/rooms/{room_id}
+
+A race room
+
+The room, its passage and everyone in it.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_get`](mcp.md#rooms_get) |
+| Errors | 400, 401, 404, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `room_id` | path | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+**Reply 200**: Success
+
+[`Room`](#room).
+
+### POST /api/rooms/{room_id}/bots
+
+Add a bot to a room
+
+The host adds a bot racer. A room holds eight racers, bots included.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_add_bot`](mcp.md#rooms_add_bot) |
+| Errors | 400, 401, 403, 404, 409, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `room_id` | path | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+**Request body**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `csrf_token` | string | no |  | From GET /api/me. Browser sessions only. |
+| `level` | string | no | one of `easy`, `medium`, `hard`, `pro`; default `medium` | How fast it types: easy, medium, hard or pro. |
+
+**Reply 200**: Success
+
+[`Room`](#room).
+
+### POST /api/rooms/{room_id}/bots/{bot_key}/remove
+
+Remove a bot from a room
+
+The host takes a bot out, between races.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_remove_bot`](mcp.md#rooms_remove_bot) |
+| Errors | 400, 401, 403, 404, 409, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `room_id` | path | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+| `bot_key` | path | string | yes | 2 to 8 characters | The bot's racer key, such as b2. |
+
+**Request body**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `csrf_token` | string | no |  | From GET /api/me. Browser sessions only. |
+
+**Reply 200**: Success
+
+[`Room`](#room).
+
+### POST /api/rooms/{room_id}/join
+
+Join a race room
+
+Join the room. During a race you join the next one. Joining a room you are in changes nothing.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_join`](mcp.md#rooms_join) |
+| Errors | 400, 401, 403, 404, 409, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `room_id` | path | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+**Request body**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `csrf_token` | string | no |  | From GET /api/me. Browser sessions only. |
+
+**Reply 200**: Success
+
+[`Room`](#room).
+
+### POST /api/rooms/{room_id}/leave
+
+Leave a race room
+
+Leave the room. The host's part passes to the next person; the room closes with its last person.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_leave`](mcp.md#rooms_leave) |
+| Errors | 400, 401, 403, 404, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `room_id` | path | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+**Request body**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `csrf_token` | string | no |  | From GET /api/me. Browser sessions only. |
+
+**Reply 200**: Success
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `closed` | boolean | yes |  | You were the last person in it, so the room is gone. |
+| `ok` | boolean | yes |  |  |
+
+### POST /api/rooms/{room_id}/options
+
+Change a room's language
+
+The host picks the language and passage length between races. A new passage is chosen.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_options`](mcp.md#rooms_options) |
+| Errors | 400, 401, 403, 404, 409, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `room_id` | path | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+**Request body**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `csrf_token` | string | no |  | From GET /api/me. Browser sessions only. |
+| `lang` | string | yes | 1 to 40 characters | A language id from /passages/index.json, such as en, ja or python. |
+| `length` | string | no | one of ``, `short`, `medium`, `long` | Passage length: short, medium, long, or empty for any. |
+
+**Reply 200**: Success
+
+[`Room`](#room).
+
+### POST /api/rooms/{room_id}/progress
+
+Report race progress
+
+How far you have got, a few times a second while racing. Reaching the passage's end finishes your race and stores it with your history, timed from the start by the server.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_progress`](mcp.md#rooms_progress) |
+| Errors | 400, 401, 403, 404, 409, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `room_id` | path | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+**Request body**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `chars` | integer | yes | 0 to 5000 | Characters of the passage typed right so far. |
+| `csrf_token` | string | no |  | From GET /api/me. Browser sessions only. |
+| `errors` | integer | no | 0 to 20000 | Wrong keystrokes so far. |
+
+**Reply 200**: Success
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `finished` | boolean | yes |  | This report finished your race. |
+| `ok` | boolean | yes |  |  |
+| `result` | [`RoomResult`](#roomresult) or null | yes |  | Your stored result, when this report finished your race (none for a view link). |
+
+### POST /api/rooms/{room_id}/start
+
+Start a race
+
+The host starts the countdown. A room that has raced before gets a new passage first.
+
+|  |  |
+|---|---|
+| Who may call | browser session or API key, anyone signed in |
+| MCP tool | [`rooms_start`](mcp.md#rooms_start) |
+| Errors | 400, 401, 403, 404, 409, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `room_id` | path | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+**Request body**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `csrf_token` | string | no |  | From GET /api/me. Browser sessions only. |
+
+**Reply 200**: Success
+
+[`Room`](#room).
+
+### GET /api/rooms/{room_id}/stream
+
+Watch a race room
+
+|  |  |
+|---|---|
+| Who may call | browser session only, anyone signed in |
+| Errors | 400, 401, 403, 404, 429, 503 |
+
+**Parameters**
+
+| Name | In | Type | Required | Limits | Description |
+|---|---|---|---|---|---|
+| `room_id` | path | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+**Reply 200**: Success
+
+Text, as `text/event-stream`.
+
 ## Schemas
 
 The shapes the routes above refer to by name.
@@ -5250,6 +5568,63 @@ One of these:
 | `login_links` | integer | yes |  |  |
 | `passwords` | integer | yes |  |  |
 | `sessions` | integer | yes |  |  |
+
+### Room
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `ends_at` | integer or null | yes |  | When the race stops waiting for slow racers, in Unix milliseconds. |
+| `host_key` | string | yes |  | The racer key of the host, who picks the language, adds bots and starts. |
+| `id` | string | yes |  |  |
+| `kind` | string | yes |  | text or code. |
+| `lang` | string | yes |  |  |
+| `length` | string | yes |  |  |
+| `passage_chars` | integer | yes |  |  |
+| `passage_id` | string | yes |  |  |
+| `racers` | array of [`RoomRacer`](#roomracer) | yes |  |  |
+| `round` | integer | yes |  | How many races this room has started. |
+| `server_now` | integer | yes |  | The server's clock, in Unix milliseconds, to line the page's clock up with. |
+| `start_at` | integer or null | yes |  | When the race starts, in Unix milliseconds. |
+| `state` | string | yes |  | lobby, countdown, racing or finished. |
+| `text` | string | yes |  | The passage. Empty in stream events: fetch the room when passage_id or round changes. |
+
+### RoomRacer
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `accuracy` | number | yes |  | Percent of keystrokes that were right, 0-100. |
+| `bot` | string | yes |  | A bot's level (easy, medium, hard, pro); empty for a person. |
+| `chars` | integer | yes |  | Characters typed right so far. For a bot, as of server_now; plan has the rest. |
+| `errors` | integer | yes |  |  |
+| `finished_ms` | integer or null | yes |  | Milliseconds from the start to the finish, once finished. |
+| `key` | string | yes |  | u<account id> for a person, b<n> for a bot. |
+| `name` | string | yes |  | The person's name; empty for a bot (the page names it by level). |
+| `place` | integer or null | yes |  | 1 for the winner, once finished. |
+| `plan` | array of array of integer | yes |  | A bot's race as [ms after start_at, characters] points to move along; empty for a person. |
+| `user_id` | integer | yes |  | The person's account id; 0 for a bot. |
+| `waiting` | boolean | yes |  | Joined during a race: races from the next one. |
+
+### RoomResult
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `accuracy` | number | yes |  |  |
+| `cpm` | number | yes |  |  |
+| `duration_ms` | integer | yes |  |  |
+| `id` | integer | yes |  |  |
+| `wpm` | number | yes |  |  |
+
+### RoomSummary
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `bots` | integer | yes |  |  |
+| `host` | string | yes |  | The host's name. |
+| `id` | string | yes |  |  |
+| `lang` | string | yes |  |  |
+| `length` | string | yes |  |  |
+| `people` | integer | yes |  |  |
+| `state` | string | yes |  |  |
 
 ### RotatedKey
 

@@ -3200,6 +3200,358 @@
         "destructiveHint": false,
         "openWorldHint": false,
         "readOnlyHint": false,
+        "title": "Add a bot to a room"
+      },
+      "description": "The host adds a bot racer. A room holds eight racers, bots included.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "default": "medium",
+            "description": "How fast it types: easy, medium, hard or pro.",
+            "enum": [
+              "easy",
+              "medium",
+              "hard",
+              "pro"
+            ],
+            "type": "string"
+          },
+          "room_id": {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "maxLength": 6,
+            "minLength": 6,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "name": "rooms_add_bot",
+      "route": "POST /api/rooms/{room_id}/bots",
+      "title": "Add a bot to a room"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Open a race room"
+      },
+      "description": "Opens a room you host, with a passage in lang. Share its id: anyone signed in here can join with it. Add bots, then start the race.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "lang": {
+            "description": "A language id from /passages/index.json, such as en, ja or python.",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9_-]*$",
+            "type": "string"
+          },
+          "length": {
+            "description": "Passage length: short, medium, long, or empty for any.",
+            "enum": [
+              "",
+              "short",
+              "medium",
+              "long"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "lang"
+        ],
+        "type": "object"
+      },
+      "name": "rooms_create",
+      "route": "POST /api/rooms",
+      "title": "Open a race room"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "A race room"
+      },
+      "description": "The room, its passage and everyone in it.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "room_id": {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "maxLength": 6,
+            "minLength": 6,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "name": "rooms_get",
+      "route": "GET /api/rooms/{room_id}",
+      "title": "A race room"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Join a race room"
+      },
+      "description": "Join the room. During a race you join the next one. Joining a room you are in changes nothing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "room_id": {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "maxLength": 6,
+            "minLength": 6,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "name": "rooms_join",
+      "route": "POST /api/rooms/{room_id}/join",
+      "title": "Join a race room"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Leave a race room"
+      },
+      "description": "Leave the room. The host's part passes to the next person; the room closes with its last person.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "room_id": {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "maxLength": 6,
+            "minLength": 6,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "name": "rooms_leave",
+      "route": "POST /api/rooms/{room_id}/leave",
+      "title": "Leave a race room"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List open race rooms"
+      },
+      "description": "Rooms here that are not in the middle of a race, newest first, a page at a time.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 200,
+            "description": "Rows to return. Default 200.",
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip: the next value of the previous page.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "name": "rooms_list",
+      "route": "GET /api/rooms",
+      "title": "List open race rooms"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Change a room's language"
+      },
+      "description": "The host picks the language and passage length between races. A new passage is chosen.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "lang": {
+            "description": "A language id from /passages/index.json, such as en, ja or python.",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9_-]*$",
+            "type": "string"
+          },
+          "length": {
+            "description": "Passage length: short, medium, long, or empty for any.",
+            "enum": [
+              "",
+              "short",
+              "medium",
+              "long"
+            ],
+            "type": "string"
+          },
+          "room_id": {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "maxLength": 6,
+            "minLength": 6,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lang",
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "name": "rooms_options",
+      "route": "POST /api/rooms/{room_id}/options",
+      "title": "Change a room's language"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Report race progress"
+      },
+      "description": "How far you have got, a few times a second while racing. Reaching the passage's end finishes your race and stores it with your history, timed from the start by the server.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "chars": {
+            "description": "Characters of the passage typed right so far.",
+            "maximum": 5000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "errors": {
+            "description": "Wrong keystrokes so far.",
+            "maximum": 20000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "room_id": {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "maxLength": 6,
+            "minLength": 6,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chars",
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "name": "rooms_progress",
+      "route": "POST /api/rooms/{room_id}/progress",
+      "title": "Report race progress"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Remove a bot from a room"
+      },
+      "description": "The host takes a bot out, between races.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "bot_key": {
+            "description": "The bot's racer key, such as b2.",
+            "maxLength": 8,
+            "minLength": 2,
+            "pattern": "^b[0-9]+$",
+            "type": "string"
+          },
+          "room_id": {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "maxLength": 6,
+            "minLength": 6,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bot_key",
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "name": "rooms_remove_bot",
+      "route": "POST /api/rooms/{room_id}/bots/{bot_key}/remove",
+      "title": "Remove a bot from a room"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Start a race"
+      },
+      "description": "The host starts the countdown. A room that has raced before gets a new passage first.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "room_id": {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "maxLength": 6,
+            "minLength": 6,
+            "pattern": "^[a-z0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "room_id"
+        ],
+        "type": "object"
+      },
+      "name": "rooms_start",
+      "route": "POST /api/rooms/{room_id}/start",
+      "title": "Start a race"
+    },
+    {
+      "adminOnly": false,
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
         "title": "Change your keyboard shortcuts"
       },
       "description": "Replace your changed keyboard shortcuts: action name to binding, such as \"search\": \"Mod+K\" (Mod is Cmd on a Mac, Ctrl elsewhere). Send the whole set; an empty binding switches a key off, and {} puts every key back to its default. whoami shows the current set.",

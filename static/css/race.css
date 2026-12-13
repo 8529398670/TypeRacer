@@ -162,3 +162,16 @@
 /* No gliding where motion is turned down (style.css shortens every
    transition already; style2 keeps the marker still between steps). */
 [data-look="style2"] .race-runner { transition: none; }
+
+/* The Race screen's list of who is in the room. */
+.room-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-1);
+  padding: var(--app-space-1) var(--app-space-2);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-nested);
+}
+
+.room-chip-me { border-color: var(--app-accent); }

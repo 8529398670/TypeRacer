@@ -240,6 +240,7 @@ BUDGET_GENERAL = "general"
 BUDGET_SIGN_IN = "sign-in"
 BUDGET_UPLOAD = "upload"
 BUDGET_NONE = "none"
+BUDGET_RACE = "race"
 
 
 def upload_chunk(method: str, normalised: str) -> bool:
@@ -248,6 +249,14 @@ def upload_chunk(method: str, normalised: str) -> bool:
     would use up what the page needs and still crawl."""
     parts = normalised.split("/")
     return method == "POST" and len(parts) == 6 and parts[1:3] == ["api", "files"] and parts[4] == "chunks"
+
+
+def race_progress(method: str, normalised: str) -> bool:
+    """Exactly POST /api/rooms/<code>/progress. A racer reports several times a
+    second, so these have a budget of their own, the size of the upload one:
+    on the general one a single race would use it up."""
+    parts = normalised.split("/")
+    return method == "POST" and len(parts) == 5 and parts[1:3] == ["api", "rooms"] and parts[4] == "progress"
 
 
 def normalise_path(path: str) -> str:
@@ -276,6 +285,8 @@ def budget_for(method: str, path: str) -> str:
         return BUDGET_SIGN_IN
     if upload_chunk(method, normalised):
         return BUDGET_UPLOAD
+    if race_progress(method, normalised):
+        return BUDGET_RACE
     if static_asset(method, normalised):
         return BUDGET_NONE
     return BUDGET_GENERAL
@@ -390,6 +401,7 @@ class RateLimit:
         cfg = self.settings.get()
         limits = {BUDGET_SIGN_IN: cfg.rate_limit_signin_max}
         limits[BUDGET_UPLOAD] = cfg.rate_limit_upload_max
+        limits[BUDGET_RACE] = cfg.rate_limit_upload_max
         limit = limits.get(budget, cfg.rate_limit_max)
         window = float(cfg.rate_limit_window_seconds)
         now = time.monotonic()

@@ -107,8 +107,12 @@ const Nav = {
 
   // The screen (and card, if the path names one) a path opens, when this user
   // has that screen and the card is showing. null for anything else.
+  //
+  // A screen marked data-subpaths also takes the paths under its own
+  // (/play/race/<code>): the screen reads the rest itself.
   find( path ) {
-    const node = Dom.all( "[data-path]" ).find( ( each ) => each.getAttribute( "data-path" ) === path );
+    const node = Dom.all( "[data-path]" ).find( ( each ) => each.getAttribute( "data-path" ) === path )
+      || Dom.all( ".view[data-subpaths]" ).find( ( view ) => path.startsWith( view.getAttribute( "data-path" ) + "/" ) );
     const view = node && node.closest( ".view" );
     if ( !view || !this.available( view.getAttribute( "data-view" ) ) ) return null;
     if ( node !== view && node.hidden ) return null;

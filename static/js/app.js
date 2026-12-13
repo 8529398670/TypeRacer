@@ -327,6 +327,7 @@ const App = {
       loading.push( Files.init( me ) );
       loading.push( Practice.init( me ) );
       loading.push( History.init( me ) );
+      loading.push( Race.init( me ) );
     }
 
     if ( this.isAdmin( me ) && !inControl ) {

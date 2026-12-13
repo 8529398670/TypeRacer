@@ -85,6 +85,16 @@ Every tool POST /mcp offers. Written by scripts/api_docs.sh from the registered 
 | [`revoke_my_other_sessions`](#revoke_my_other_sessions) | [`POST /api/account/sessions/revoke-others`](api.md#post-apiaccountsessionsrevoke-others) | any key | Sign out all your devices |
 | [`revoke_my_session`](#revoke_my_session) | [`POST /api/account/sessions/{session_id}/revoke`](api.md#post-apiaccountsessionssession_idrevoke) | any key | Sign out one of your devices |
 | [`revoke_my_session_bulk`](#revoke_my_session_bulk) | [`POST /api/bulk/account/sessions/revoke`](api.md#post-apibulkaccountsessionsrevoke) | any key | Sign out one of your devices, for many at once |
+| [`rooms_add_bot`](#rooms_add_bot) | [`POST /api/rooms/{room_id}/bots`](api.md#post-apiroomsroom_idbots) | any key | Add a bot to a room |
+| [`rooms_create`](#rooms_create) | [`POST /api/rooms`](api.md#post-apirooms) | any key | Open a race room |
+| [`rooms_get`](#rooms_get) | [`GET /api/rooms/{room_id}`](api.md#get-apiroomsroom_id) | any key | A race room |
+| [`rooms_join`](#rooms_join) | [`POST /api/rooms/{room_id}/join`](api.md#post-apiroomsroom_idjoin) | any key | Join a race room |
+| [`rooms_leave`](#rooms_leave) | [`POST /api/rooms/{room_id}/leave`](api.md#post-apiroomsroom_idleave) | any key | Leave a race room |
+| [`rooms_list`](#rooms_list) | [`GET /api/rooms`](api.md#get-apirooms) | any key | List open race rooms |
+| [`rooms_options`](#rooms_options) | [`POST /api/rooms/{room_id}/options`](api.md#post-apiroomsroom_idoptions) | any key | Change a room's language |
+| [`rooms_progress`](#rooms_progress) | [`POST /api/rooms/{room_id}/progress`](api.md#post-apiroomsroom_idprogress) | any key | Report race progress |
+| [`rooms_remove_bot`](#rooms_remove_bot) | [`POST /api/rooms/{room_id}/bots/{bot_key}/remove`](api.md#post-apiroomsroom_idbotsbot_keyremove) | any key | Remove a bot from a room |
+| [`rooms_start`](#rooms_start) | [`POST /api/rooms/{room_id}/start`](api.md#post-apiroomsroom_idstart) | any key | Start a race |
 | [`set_shortcuts`](#set_shortcuts) | [`POST /api/account/shortcuts`](api.md#post-apiaccountshortcuts) | any key | Change your keyboard shortcuts |
 | [`set_theme`](#set_theme) | [`POST /api/account/theme`](api.md#post-apiaccounttheme) | any key | Pick your theme |
 | [`set_themes`](#set_themes) | [`POST /api/account/themes`](api.md#post-apiaccountthemes) | any key | Replace your own themes |
@@ -1412,6 +1422,174 @@ Runs revoke_my_session once per item: items holds each call's arguments, shared 
 | `items` | array of object | yes |  | One entry per thing to change: its id, and any field that differs from shared. |
 | `items[].session_id` | string | yes |  | The device's id, from GET /api/account/sessions or GET /api/admin/users/{user_id}/sessions (list_my_sessions or admin_list_user_sessions over MCP). |
 | `shared` | object | no |  | Fields every item gets, unless the item sets its own. |
+
+## rooms_add_bot
+
+The host adds a bot racer. A room holds eight racers, bots included.
+
+|  |  |
+|---|---|
+| Route | [`POST /api/rooms/{room_id}/bots`](api.md#post-apiroomsroom_idbots) |
+| Read only | no |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `level` | string | no | one of `easy`, `medium`, `hard`, `pro`; default `medium` | How fast it types: easy, medium, hard or pro. |
+| `room_id` | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+## rooms_create
+
+Opens a room you host, with a passage in lang. Share its id: anyone signed in here can join with it. Add bots, then start the race.
+
+|  |  |
+|---|---|
+| Route | [`POST /api/rooms`](api.md#post-apirooms) |
+| Read only | no |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `lang` | string | yes | 1 to 40 characters | A language id from /passages/index.json, such as en, ja or python. |
+| `length` | string | no | one of ``, `short`, `medium`, `long` | Passage length: short, medium, long, or empty for any. |
+
+## rooms_get
+
+The room, its passage and everyone in it.
+
+|  |  |
+|---|---|
+| Route | [`GET /api/rooms/{room_id}`](api.md#get-apiroomsroom_id) |
+| Read only | yes |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `room_id` | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+## rooms_join
+
+Join the room. During a race you join the next one. Joining a room you are in changes nothing.
+
+|  |  |
+|---|---|
+| Route | [`POST /api/rooms/{room_id}/join`](api.md#post-apiroomsroom_idjoin) |
+| Read only | no |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `room_id` | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+## rooms_leave
+
+Leave the room. The host's part passes to the next person; the room closes with its last person.
+
+|  |  |
+|---|---|
+| Route | [`POST /api/rooms/{room_id}/leave`](api.md#post-apiroomsroom_idleave) |
+| Read only | no |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `room_id` | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+## rooms_list
+
+Rooms here that are not in the middle of a race, newest first, a page at a time.
+
+|  |  |
+|---|---|
+| Route | [`GET /api/rooms`](api.md#get-apirooms) |
+| Read only | yes |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `limit` | integer | no | 1 to 1000; default `200` | Rows to return. Default 200. |
+| `offset` | integer | no | at least 0 | Rows to skip: the next value of the previous page. |
+
+## rooms_options
+
+The host picks the language and passage length between races. A new passage is chosen.
+
+|  |  |
+|---|---|
+| Route | [`POST /api/rooms/{room_id}/options`](api.md#post-apiroomsroom_idoptions) |
+| Read only | no |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `lang` | string | yes | 1 to 40 characters | A language id from /passages/index.json, such as en, ja or python. |
+| `length` | string | no | one of ``, `short`, `medium`, `long` | Passage length: short, medium, long, or empty for any. |
+| `room_id` | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+## rooms_progress
+
+How far you have got, a few times a second while racing. Reaching the passage's end finishes your race and stores it with your history, timed from the start by the server.
+
+|  |  |
+|---|---|
+| Route | [`POST /api/rooms/{room_id}/progress`](api.md#post-apiroomsroom_idprogress) |
+| Read only | no |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `chars` | integer | yes | 0 to 5000 | Characters of the passage typed right so far. |
+| `errors` | integer | no | 0 to 20000 | Wrong keystrokes so far. |
+| `room_id` | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+## rooms_remove_bot
+
+The host takes a bot out, between races.
+
+|  |  |
+|---|---|
+| Route | [`POST /api/rooms/{room_id}/bots/{bot_key}/remove`](api.md#post-apiroomsroom_idbotsbot_keyremove) |
+| Read only | no |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `bot_key` | string | yes | 2 to 8 characters | The bot's racer key, such as b2. |
+| `room_id` | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
+
+## rooms_start
+
+The host starts the countdown. A room that has raced before gets a new passage first.
+
+|  |  |
+|---|---|
+| Route | [`POST /api/rooms/{room_id}/start`](api.md#post-apiroomsroom_idstart) |
+| Read only | no |
+| Destructive | no |
+
+**Arguments**
+
+| Field | Type | Required | Limits | Description |
+|---|---|---|---|---|
+| `room_id` | string | yes | 6 to 6 characters | The room's six-character code, as in its link /play/race/<code>. |
 
 ## set_shortcuts
 

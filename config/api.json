@@ -1586,6 +1586,223 @@
         ],
         "type": "object"
       },
+      "Room": {
+        "description": "A race room and everyone in it, as of server_now.",
+        "properties": {
+          "ends_at": {
+            "description": "When the race stops waiting for slow racers, in Unix milliseconds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "host_key": {
+            "description": "The racer key of the host, who picks the language, adds bots and starts.",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "text or code.",
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "length": {
+            "type": "string"
+          },
+          "passage_chars": {
+            "type": "integer"
+          },
+          "passage_id": {
+            "type": "string"
+          },
+          "racers": {
+            "items": {
+              "$ref": "#/components/schemas/RoomRacer"
+            },
+            "type": "array"
+          },
+          "round": {
+            "description": "How many races this room has started.",
+            "type": "integer"
+          },
+          "server_now": {
+            "description": "The server's clock, in Unix milliseconds, to line the page's clock up with.",
+            "type": "integer"
+          },
+          "start_at": {
+            "description": "When the race starts, in Unix milliseconds.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "state": {
+            "description": "lobby, countdown, racing or finished.",
+            "type": "string"
+          },
+          "text": {
+            "description": "The passage. Empty in stream events: fetch the room when passage_id or round changes.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ends_at",
+          "host_key",
+          "id",
+          "kind",
+          "lang",
+          "length",
+          "passage_chars",
+          "passage_id",
+          "racers",
+          "round",
+          "server_now",
+          "start_at",
+          "state",
+          "text"
+        ],
+        "type": "object"
+      },
+      "RoomRacer": {
+        "properties": {
+          "accuracy": {
+            "description": "Percent of keystrokes that were right, 0-100.",
+            "type": "number"
+          },
+          "bot": {
+            "description": "A bot's level (easy, medium, hard, pro); empty for a person.",
+            "type": "string"
+          },
+          "chars": {
+            "description": "Characters typed right so far. For a bot, as of server_now; plan has the rest.",
+            "type": "integer"
+          },
+          "errors": {
+            "type": "integer"
+          },
+          "finished_ms": {
+            "description": "Milliseconds from the start to the finish, once finished.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "key": {
+            "description": "u<account id> for a person, b<n> for a bot.",
+            "type": "string"
+          },
+          "name": {
+            "description": "The person's name; empty for a bot (the page names it by level).",
+            "type": "string"
+          },
+          "place": {
+            "description": "1 for the winner, once finished.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "plan": {
+            "description": "A bot's race as [ms after start_at, characters] points to move along; empty for a person.",
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "user_id": {
+            "description": "The person's account id; 0 for a bot.",
+            "type": "integer"
+          },
+          "waiting": {
+            "description": "Joined during a race: races from the next one.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accuracy",
+          "bot",
+          "chars",
+          "errors",
+          "finished_ms",
+          "key",
+          "name",
+          "place",
+          "plan",
+          "user_id",
+          "waiting"
+        ],
+        "type": "object"
+      },
+      "RoomResult": {
+        "properties": {
+          "accuracy": {
+            "type": "number"
+          },
+          "cpm": {
+            "type": "number"
+          },
+          "duration_ms": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "wpm": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "accuracy",
+          "cpm",
+          "duration_ms",
+          "id",
+          "wpm"
+        ],
+        "type": "object"
+      },
+      "RoomSummary": {
+        "properties": {
+          "bots": {
+            "type": "integer"
+          },
+          "host": {
+            "description": "The host's name.",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "length": {
+            "type": "string"
+          },
+          "people": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bots",
+          "host",
+          "id",
+          "lang",
+          "length",
+          "people",
+          "state"
+        ],
+        "type": "object"
+      },
       "RotatedKey": {
         "properties": {
           "credential": {
@@ -2383,7 +2600,7 @@
     }
   },
   "info": {
-    "description": "Every route this server answers, apart from the pages at /login/*, /join/*, /i/{scope} and /docs/*. Generated from the code by scripts/api_docs.sh: an app's own routes get their docs the same way, and a test fails until they do.",
+    "description": "Every route this server answers, apart from the pages at /login/*, /join/*, /i/{scope}, /play/race/{room_id} and /docs/*. Generated from the code by scripts/api_docs.sh: an app's own routes get their docs the same way, and a test fails until they do.",
     "title": "type-racer API",
     "version": "1.0.0"
   },
@@ -17302,6 +17519,960 @@
         ]
       }
     },
+    "/api/rooms": {
+      "get": {
+        "description": "Rooms here that are not in the middle of a race, newest first, a page at a time.",
+        "operationId": "get_api_rooms",
+        "parameters": [
+          {
+            "description": "Rows to return. Default 200.",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 200,
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Rows to skip: the next value of the previous page.",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "next": {
+                      "description": "Offset of the next page, or null on the last one.",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "rooms": {
+                      "items": {
+                        "$ref": "#/components/schemas/RoomSummary"
+                      },
+                      "type": "array"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "next",
+                    "rooms",
+                    "total"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "List open race rooms",
+        "tags": [
+          "Rooms"
+        ]
+      },
+      "post": {
+        "description": "Opens a room you host, with a passage in lang. Share its id: anyone signed in here can join with it. Add bots, then start the race.",
+        "operationId": "post_api_rooms",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "csrf_token": {
+                    "description": "From GET /api/me. Browser sessions only.",
+                    "type": "string"
+                  },
+                  "lang": {
+                    "description": "A language id from /passages/index.json, such as en, ja or python.",
+                    "maxLength": 40,
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9][a-z0-9_-]*$",
+                    "type": "string"
+                  },
+                  "length": {
+                    "description": "Passage length: short, medium, long, or empty for any.",
+                    "enum": [
+                      "",
+                      "short",
+                      "medium",
+                      "long"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "lang"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Room"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Open a race room",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
+    "/api/rooms/{room_id}": {
+      "get": {
+        "description": "The room, its passage and everyone in it.",
+        "operationId": "get_api_rooms_room_id",
+        "parameters": [
+          {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "maxLength": 6,
+              "minLength": 6,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Room"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "A race room",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
+    "/api/rooms/{room_id}/bots": {
+      "post": {
+        "description": "The host adds a bot racer. A room holds eight racers, bots included.",
+        "operationId": "post_api_rooms_room_id_bots",
+        "parameters": [
+          {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "maxLength": 6,
+              "minLength": 6,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "csrf_token": {
+                    "description": "From GET /api/me. Browser sessions only.",
+                    "type": "string"
+                  },
+                  "level": {
+                    "default": "medium",
+                    "description": "How fast it types: easy, medium, hard or pro.",
+                    "enum": [
+                      "easy",
+                      "medium",
+                      "hard",
+                      "pro"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Room"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Add a bot to a room",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
+    "/api/rooms/{room_id}/bots/{bot_key}/remove": {
+      "post": {
+        "description": "The host takes a bot out, between races.",
+        "operationId": "post_api_rooms_room_id_bots_bot_key_remove",
+        "parameters": [
+          {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "maxLength": 6,
+              "minLength": 6,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The bot's racer key, such as b2.",
+            "in": "path",
+            "name": "bot_key",
+            "required": true,
+            "schema": {
+              "maxLength": 8,
+              "minLength": 2,
+              "pattern": "^b[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "csrf_token": {
+                    "description": "From GET /api/me. Browser sessions only.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Room"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Remove a bot from a room",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
+    "/api/rooms/{room_id}/join": {
+      "post": {
+        "description": "Join the room. During a race you join the next one. Joining a room you are in changes nothing.",
+        "operationId": "post_api_rooms_room_id_join",
+        "parameters": [
+          {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "maxLength": 6,
+              "minLength": 6,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "csrf_token": {
+                    "description": "From GET /api/me. Browser sessions only.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Room"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Join a race room",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
+    "/api/rooms/{room_id}/leave": {
+      "post": {
+        "description": "Leave the room. The host's part passes to the next person; the room closes with its last person.",
+        "operationId": "post_api_rooms_room_id_leave",
+        "parameters": [
+          {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "maxLength": 6,
+              "minLength": 6,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "csrf_token": {
+                    "description": "From GET /api/me. Browser sessions only.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "closed": {
+                      "description": "You were the last person in it, so the room is gone.",
+                      "type": "boolean"
+                    },
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "closed",
+                    "ok"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Leave a race room",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
+    "/api/rooms/{room_id}/options": {
+      "post": {
+        "description": "The host picks the language and passage length between races. A new passage is chosen.",
+        "operationId": "post_api_rooms_room_id_options",
+        "parameters": [
+          {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "maxLength": 6,
+              "minLength": 6,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "csrf_token": {
+                    "description": "From GET /api/me. Browser sessions only.",
+                    "type": "string"
+                  },
+                  "lang": {
+                    "description": "A language id from /passages/index.json, such as en, ja or python.",
+                    "maxLength": 40,
+                    "minLength": 1,
+                    "pattern": "^[a-z0-9][a-z0-9_-]*$",
+                    "type": "string"
+                  },
+                  "length": {
+                    "description": "Passage length: short, medium, long, or empty for any.",
+                    "enum": [
+                      "",
+                      "short",
+                      "medium",
+                      "long"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "lang"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Room"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Change a room's language",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
+    "/api/rooms/{room_id}/progress": {
+      "post": {
+        "description": "How far you have got, a few times a second while racing. Reaching the passage's end finishes your race and stores it with your history, timed from the start by the server.",
+        "operationId": "post_api_rooms_room_id_progress",
+        "parameters": [
+          {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "maxLength": 6,
+              "minLength": 6,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "chars": {
+                    "description": "Characters of the passage typed right so far.",
+                    "maximum": 5000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "csrf_token": {
+                    "description": "From GET /api/me. Browser sessions only.",
+                    "type": "string"
+                  },
+                  "errors": {
+                    "description": "Wrong keystrokes so far.",
+                    "maximum": 20000,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "chars"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "finished": {
+                      "description": "This report finished your race.",
+                      "type": "boolean"
+                    },
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "result": {
+                      "description": "Your stored result, when this report finished your race (none for a view link).",
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/RoomResult"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "finished",
+                    "ok",
+                    "result"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Report race progress",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
+    "/api/rooms/{room_id}/start": {
+      "post": {
+        "description": "The host starts the countdown. A room that has raced before gets a new passage first.",
+        "operationId": "post_api_rooms_room_id_start",
+        "parameters": [
+          {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "maxLength": 6,
+              "minLength": 6,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "csrf_token": {
+                    "description": "From GET /api/me. Browser sessions only.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Room"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Start a race",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
+    "/api/rooms/{room_id}/stream": {
+      "get": {
+        "operationId": "get_api_rooms_room_id_stream",
+        "parameters": [
+          {
+            "description": "The room's six-character code, as in its link /play/race/<code>.",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "maxLength": 6,
+              "minLength": 6,
+              "pattern": "^[a-z0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "503": {
+            "$ref": "#/components/responses/E503"
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Watch a race room",
+        "tags": [
+          "Rooms"
+        ]
+      }
+    },
     "/api/team": {
       "get": {
         "description": "People with an active account, a page at a time: id and display name.",
@@ -17636,6 +18807,9 @@
     },
     {
       "name": "Races"
+    },
+    {
+      "name": "Rooms"
     }
   ]
 }

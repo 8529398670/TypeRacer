@@ -20,7 +20,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware import Middleware
 from starlette.middleware.body_limit import RequestBodyLimitMiddleware
 
-from app.core import assets, bootstrap, changes, config, config_live, graceful, housekeeping, instances, jobs, language, live_reload, logs, server_lock
+from app.core import assets, bootstrap, changes, race_rooms, config, config_live, graceful, housekeeping, instances, jobs, language, live_reload, logs, server_lock
 from app.core import metrics
 from app.core import sse
 from app.core import webhooks
@@ -112,6 +112,9 @@ def build_app(
     registry.on_change = lambda _name: notifier.tell_everyone_from_thread("jobs")
     # One live-tail hub per scope, so a page hears only its own log.
     log_hubs = sse.Hubs()
+    # Race rooms, and one stream hub per room (app/routes/rooms.py).
+    rooms = race_rooms.Rooms(race_rooms.Passages(static_server.root))
+    race_hubs = sse.Hubs(race_rooms.MAX_RACERS + 4)
     measured = metrics.Metrics()
 
     @asynccontextmanager
@@ -137,6 +140,7 @@ def build_app(
             notifier.loop = None
             notifier.close()
             log_hubs.close()
+            race_hubs.close()
             logger.on_flushed = None
             logger.system(logs.LEVEL_INFO, "server stopped")
             await run_in_threadpool(logger.close)
@@ -177,6 +181,8 @@ def build_app(
     app.state.webhooks = dispatcher
     app.state.changes = notifier
     app.state.log_hubs = log_hubs
+    app.state.race_rooms = rooms
+    app.state.race_hubs = race_hubs
     app.state.metrics = measured
     app.state.language = lang
     # Reported to MCP clients as serverInfo.version.
@@ -244,6 +250,7 @@ def serve(version: str) -> None:
         full 10 seconds for a request that is never going to finish."""
         app.state.changes.close()
         app.state.log_hubs.close()
+        app.state.race_hubs.close()
         if reload_watcher is not None:
             reload_watcher.close()
 

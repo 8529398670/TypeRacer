@@ -29,7 +29,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from app.core import logs
 from app.core.config import Config
 from app.core.config_live import Holder
-from app.core.middleware import client_ip, normalise_path, static_asset, trusted_for
+from app.core.middleware import client_ip, normalise_path, race_progress, static_asset, trusted_for
 from app.core.security import log_actor, scope_from
 
 
@@ -77,6 +77,9 @@ class RequestLog:
         # slash, so the two templates skip the same requests.
         path = normalise_path(scope.get("path", ""))
         if path in ("/api/logs/events", "/api/health", "/api/ready", "/metrics") or path.startswith("/api/owner/logs"):
+            return True
+        # A racer's progress, several times a second: the log would be little else.
+        if race_progress(scope.get("method", ""), path):
             return True
         return not cfg.logs.static_assets and static_asset(scope.get("method", ""), path)
 

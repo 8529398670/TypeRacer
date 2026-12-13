@@ -39,6 +39,7 @@ nav:
   # Foot of the sidebar, for admins.
   version: "Version {version}"
   practice: "Practice"
+  race: "Race"
   history: "History"
   account: "Account"
   appearance: "Appearance"
@@ -167,6 +168,9 @@ undo:
   deleted_webhook: "webhook deleted"
   deleted_file: "file deleted"
   deleted_race: "race deleted"
+  room_options: "race language changed"
+  room_bot_added: "bot added"
+  room_bot_removed: "bot removed"
   settings: "settings change"
 
 # The Appearance screen (static/js/themes_editor.js). Light is always the
@@ -782,6 +786,64 @@ race:
   again_button: "Same passage again"
   next_button: "Next race"
   passages_failed: "The passages could not be loaded. Try reloading the page."
+
+# The Race screen: rooms to race other people and bots (static/js/race.js).
+room:
+  heading: "Race"
+  description: "Race friends and bots on the same passage. Open a room, share its link, and start when everyone is in."
+  create_heading: "Open a room"
+  create_button: "Open a room"
+  join_heading: "Join with a code"
+  code_label: "Room code"
+  code_placeholder: "abc234"
+  code_invalid: "A room code is six letters and numbers."
+  join_button: "Join"
+  open_heading: "Open rooms"
+  open_empty: "No rooms are open right now. Open one and share its link."
+  table_host: "Host"
+  table_language: "Language"
+  table_racers: "Racers"
+  table_actions: "Actions"
+  # {people} and {bots} are counts.
+  racers_count: "{people} people, {bots} bots"
+  # {code} is the room's code.
+  title: "Room {code}"
+  copy_button: "Copy invite link"
+  link_copied: "Invite link copied. Anyone signed in here can join with it."
+  leave_button: "Leave"
+  # {host} is the host's name.
+  guest_note: "{host} is hosting: they pick the language, add bots and start the race."
+  bot_label: "Bot"
+  bot_easy: "Easy"
+  bot_medium: "Medium"
+  bot_hard: "Hard"
+  bot_pro: "Pro"
+  add_bot_button: "Add bot"
+  # {level} is bot_easy and so on, {n} the bot's number.
+  bot_name: "{level} bot {n}"
+  # {name} is a bot's name.
+  remove_bot: "Remove {name}"
+  # {name} is your name.
+  you: "{name} (you)"
+  host: "Host"
+  waiting: "Next race"
+  start_button: "Start race"
+  again_button: "Race again"
+  press_start: "Press Start race when everyone is in"
+  wait_host: "Waiting for {host} to start"
+  next_race: "You join the next race"
+  watching: "Watching"
+  time_up: "Time's up"
+  race_over: "Race over"
+  keys_hint: "A mistake has to be fixed before you can go on. In code, Enter types the newline and Tab the indentation."
+  results_heading: "Results"
+  table_place: "Place"
+  table_racer: "Racer"
+  # {n} is how much of the passage they typed, in percent.
+  not_finished: "{n}% done"
+  # {place} and {count} are numbers.
+  your_place: "You finished {place} of {count}. Your result is on the History screen."
+  gone: "That room has closed."
 
 # The History screen (static/js/history.js).
 history:

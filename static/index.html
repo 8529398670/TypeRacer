@@ -69,6 +69,7 @@
         <nav id="sidebar-nav" class="nav nav-pills flex-column w-100 gap-1" data-i18n-attr="aria-label:nav.sidebar_label">
           <!-- Account, first: its second line names who is signed in (App.labelAccount). -->
           <a class="nav-link" href="/play/practice" data-nav="practice"><i class="bi bi-speedometer2" aria-hidden="true"></i><span data-i18n="nav.practice"></span></a>
+          <a class="nav-link" href="/play/race" data-nav="race"><i class="bi bi-people" aria-hidden="true"></i><span data-i18n="nav.race"></span></a>
           <a class="nav-link" href="/play/history" data-nav="history"><i class="bi bi-graph-up" aria-hidden="true"></i><span data-i18n="nav.history"></span></a>
           <a class="nav-link" href="/account" data-nav="account"><i class="bi bi-person-circle" aria-hidden="true"></i><span class="nav-link-text"><span data-i18n="nav.account"></span><span id="sidebar-user" class="nav-link-sub"></span></span></a>
           <a class="nav-link" href="/appearance" data-nav="appearance" data-write><i class="bi bi-palette" aria-hidden="true"></i><span data-i18n="nav.appearance"></span></a>
@@ -328,6 +329,165 @@
               </div>
             </div>
           </section>
+        </section>
+
+        <!-- Race with other people and bots: open or join a room, then race
+             the same passage at the same moment. The typing box is shared
+             with Practice (typing_box.js); see race.js and app/routes/rooms.py. -->
+        <section class="view view-wide" data-view="race" data-path="/play/race" data-subpaths id="room-panel" hidden>
+          <h2 class="view-title" data-i18n="room.heading"></h2>
+          <p class="view-description" data-i18n="room.description"></p>
+
+          <div id="room-lobby">
+            <section class="card">
+              <div class="card-body">
+                <h3 class="card-title" data-i18n="room.create_heading"></h3>
+                <form id="room-create-form" class="row g-3 align-items-end">
+                  <div class="col-12 col-sm-6 col-lg-4">
+                    <label for="room-new-lang" class="form-label" data-i18n="race.lang_label"></label>
+                    <select id="room-new-lang" class="form-select"></select>
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="room-new-length" class="form-label" data-i18n="race.length_label"></label>
+                    <select id="room-new-length" class="form-select">
+                      <option value="" data-i18n="race.length_any"></option>
+                      <option value="short" data-i18n="race.length_short"></option>
+                      <option value="medium" data-i18n="race.length_medium"></option>
+                      <option value="long" data-i18n="race.length_long"></option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-lg-auto">
+                    <button type="submit" class="btn btn-primary" data-i18n="room.create_button"></button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-body">
+                <h3 class="card-title" data-i18n="room.join_heading"></h3>
+                <form id="room-join-form" class="row g-3 align-items-end">
+                  <div class="col-12 col-sm-6 col-lg-4">
+                    <label for="room-code" class="form-label" data-i18n="room.code_label"></label>
+                    <input id="room-code" class="form-control" type="text" maxlength="6" autocomplete="off"
+                           autocapitalize="off" spellcheck="false" data-i18n-attr="placeholder:room.code_placeholder" />
+                  </div>
+                  <div class="col-12 col-lg-auto">
+                    <button type="submit" class="btn btn-outline-primary" data-i18n="room.join_button"></button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-body">
+                <h3 class="card-title" data-i18n="room.open_heading"></h3>
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0" id="room-list-table" data-empty="room.open_empty">
+                    <thead>
+                      <tr>
+                        <th scope="col" data-i18n="room.table_host"></th>
+                        <th scope="col" data-i18n="room.table_language"></th>
+                        <th scope="col" data-i18n="room.table_racers"></th>
+                        <th scope="col" class="text-end" data-i18n="room.table_actions"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="room-list"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div id="room-view" hidden>
+            <section class="card">
+              <div class="card-body">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                  <h3 class="card-title mb-0 me-auto" id="room-title"></h3>
+                  <button id="room-copy" type="button" class="btn btn-outline-primary"><i class="bi bi-link-45deg" aria-hidden="true"></i> <span data-i18n="room.copy_button"></span></button>
+                  <button id="room-leave" type="button" class="btn btn-outline-secondary"><i class="bi bi-box-arrow-left" aria-hidden="true"></i> <span data-i18n="room.leave_button"></span></button>
+                </div>
+                <p id="room-guest-note" class="text-body-secondary" hidden></p>
+                <div id="room-host" class="row g-3 align-items-end" hidden>
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="room-lang" class="form-label" data-i18n="race.lang_label"></label>
+                    <select id="room-lang" class="form-select"></select>
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="room-length" class="form-label" data-i18n="race.length_label"></label>
+                    <select id="room-length" class="form-select">
+                      <option value="" data-i18n="race.length_any"></option>
+                      <option value="short" data-i18n="race.length_short"></option>
+                      <option value="medium" data-i18n="race.length_medium"></option>
+                      <option value="long" data-i18n="race.length_long"></option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-sm-12 col-lg-5">
+                    <label for="room-bot-level" class="form-label" data-i18n="room.bot_label"></label>
+                    <div class="input-group">
+                      <select id="room-bot-level" class="form-select">
+                        <option value="easy" data-i18n="room.bot_easy"></option>
+                        <option value="medium" data-i18n="room.bot_medium" selected></option>
+                        <option value="hard" data-i18n="room.bot_hard"></option>
+                        <option value="pro" data-i18n="room.bot_pro"></option>
+                      </select>
+                      <button id="room-add-bot" type="button" class="btn btn-outline-primary"><i class="bi bi-robot" aria-hidden="true"></i> <span data-i18n="room.add_bot_button"></span></button>
+                    </div>
+                  </div>
+                </div>
+                <div id="room-skip-indent-field" class="form-check form-switch mt-3 mb-0" hidden>
+                  <input id="room-skip-indent" class="form-check-input" type="checkbox" role="switch" />
+                  <label for="room-skip-indent" class="form-check-label" data-i18n="race.skip_indent"></label>
+                </div>
+                <ul id="room-racers" class="list-unstyled d-flex flex-wrap gap-2 mt-3 mb-0"></ul>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-body">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                  <h3 class="card-title mb-0 me-auto" data-i18n="race.race_heading"></h3>
+                  <span id="room-status" class="race-status" role="status" aria-live="polite"></span>
+                </div>
+                <div id="room-track" class="race-track mb-3"></div>
+                <div id="room-passage" class="race-passage mb-3" data-no-track></div>
+                <label for="room-input" class="visually-hidden" data-i18n="race.input_label"></label>
+                <input id="room-input" class="form-control form-control-lg race-input" type="text" disabled
+                       autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-no-track
+                       data-i18n-attr="placeholder:race.input_placeholder" />
+                <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+                  <span class="race-number"><i class="bi bi-lightning-charge" aria-hidden="true"></i> <span id="room-speed"></span></span>
+                  <span class="race-number"><i class="bi bi-bullseye" aria-hidden="true"></i> <span id="room-accuracy"></span></span>
+                  <span class="race-number"><i class="bi bi-stopwatch" aria-hidden="true"></i> <span id="room-time"></span></span>
+                  <div class="ms-auto d-flex gap-2">
+                    <button id="room-start" type="button" class="btn btn-primary" data-i18n="room.start_button" hidden></button>
+                  </div>
+                </div>
+                <p class="form-text mb-0 mt-2" data-i18n="room.keys_hint"></p>
+              </div>
+            </section>
+
+            <section class="card" id="room-results" hidden>
+              <div class="card-body">
+                <h3 class="card-title" data-i18n="room.results_heading"></h3>
+                <p id="room-result-line" class="mb-3"></p>
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th scope="col" data-i18n="room.table_place"></th>
+                        <th scope="col" data-i18n="room.table_racer"></th>
+                        <th scope="col" data-i18n="history.table_speed"></th>
+                        <th scope="col" data-i18n="history.table_accuracy"></th>
+                        <th scope="col" data-i18n="history.table_time"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="room-results-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
         </section>
 
         <!-- Your races: stats per language, and the full list. See history.js. -->
@@ -1600,7 +1760,9 @@
   <script src="/js/passages.js"></script>
   <script src="/js/race_engine.js"></script>
   <script src="/js/race_track.js"></script>
+  <script src="/js/typing_box.js"></script>
   <script src="/js/practice.js"></script>
+  <script src="/js/race.js"></script>
   <script src="/js/history.js"></script>
   <script src="/js/about.js"></script>
   <script src="/js/join.js"></script>
