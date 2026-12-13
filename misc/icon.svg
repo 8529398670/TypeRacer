@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Source for static/icon.png. Render with misc/icon.sh. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fdcae"/>
+      <stop offset="1" stop-color="#5fbf8a"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef3f2"/>
+    </linearGradient>
+    <clipPath id="tile">
+      <rect width="512" height="512" rx="115"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+
+    <!-- Checkered finish line on the right edge. -->
+    <g fill="#263031">
+      <rect x="400" y="0" width="56" height="56"/>
+      <rect x="456" y="56" width="56" height="56"/>
+      <rect x="400" y="112" width="56" height="56"/>
+      <rect x="456" y="168" width="56" height="56"/>
+      <rect x="400" y="224" width="56" height="56"/>
+      <rect x="456" y="280" width="56" height="56"/>
+      <rect x="400" y="336" width="56" height="56"/>
+      <rect x="456" y="392" width="56" height="56"/>
+      <rect x="400" y="448" width="56" height="56"/>
+      <rect x="456" y="504" width="56" height="56"/>
+    </g>
+    <g fill="#ffffff">
+      <rect x="456" y="0" width="56" height="56"/>
+      <rect x="400" y="56" width="56" height="56"/>
+      <rect x="456" y="112" width="56" height="56"/>
+      <rect x="400" y="168" width="56" height="56"/>
+      <rect x="456" y="224" width="56" height="56"/>
+      <rect x="400" y="280" width="56" height="56"/>
+      <rect x="456" y="336" width="56" height="56"/>
+      <rect x="400" y="392" width="56" height="56"/>
+      <rect x="456" y="448" width="56" height="56"/>
+      <rect x="400" y="504" width="56" height="56"/>
+    </g>
+  </g>
+
+  <!-- Speed lines behind the keycap. -->
+  <g stroke="#ffffff" stroke-linecap="round" stroke-opacity="0.85">
+    <line x1="40"  y1="196" x2="112" y2="196" stroke-width="22"/>
+    <line x1="18"  y1="256" x2="112" y2="256" stroke-width="22"/>
+    <line x1="52"  y1="316" x2="112" y2="316" stroke-width="22"/>
+  </g>
+
+  <!-- The keycap: a dark base with a lighter top face, like the race track's racer. -->
+  <rect x="122" y="122" width="262" height="262" rx="52" fill="#263031"/>
+  <rect x="140" y="132" width="226" height="214" rx="40" fill="url(#cap)"/>
+
+  <!-- The letter T on the keycap. -->
+  <path fill="#263031" d="M180 168 h146 a12 12 0 0 1 12 12 v22 a12 12 0 0 1 -12 12 h-49 v100 a12 12 0 0 1 -12 12 h-24 a12 12 0 0 1 -12 -12 v-100 h-49 a12 12 0 0 1 -12 -12 v-22 a12 12 0 0 1 12 -12 z"/>
+</svg>
