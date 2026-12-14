@@ -1,10 +1,9 @@
 # Written by the skill that scaffolded this app; `webserver-upgrade` reads and
 # updates it. Commit it: it is how an update knows where this app started.
 skill: python-webserver
-commit: 6b195963d0a89d266879e2f7d7e7d404067209e9
+commit: 2291077c08150f25f08dde9ff2db9d661a60091f
 project_name: "type-racer"
 slug: type-racer
 port: 37777
 features: [files, api_keys, mcp, webhooks, invite_links, passwords, two_factor, metrics, backups]
-pruned: []
 tests: false

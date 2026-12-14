@@ -58,8 +58,7 @@ class RecordRace(RequestType):
     duration_ms: Annotated[int, Meta(ge=1000, le=3_600_000, description="From the first keystroke to the last, in milliseconds.", extra={"error": "duration_ms must be 1000-3600000"})]
 
 
-# Faster than this is not a person typing: about 350 words a minute.
-MAX_CPM = 1750
+MAX_CPM = models.MAX_CPM
 
 
 @route(
